@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Света Шарастепанова — портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  /* Layout: editorial studio grid — sticky header, oversized grotesk titles, project pages with spec tables, image fields of blurred light */
+  --paper:#F3F2EF;
+  --ink:#141413;
+  --mute:#8E8C88;
+  --line:#D9D7D2;
+  --night:#0F0D0B;
+  --amber:#E9A35A;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(16px,3vw,40px);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.small{font-size:12px;line-height:1.4}
+.mute{color:var(--mute)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:24px;align-items:center;padding:14px var(--gut);font-size:13px}
+.brand{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:15px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--mute);transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a:not(:last-child)::after{content:",";color:var(--mute)}
+.clock{color:var(--mute)}
+.cta{border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,110px) var(--gut) 28px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.hero .side{grid-column:1/4;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}
+.hero .side b{color:var(--ink);font-weight:500}
+.hero h1{grid-column:4/13;font-size:clamp(44px,7.6vw,124px)}
+.hero h1 span{color:var(--mute)}
+.lede{padding:0 var(--gut) clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.lede p{grid-column:4/9;font-size:clamp(16px,1.5vw,19px);line-height:1.45;max-width:58ch}
+.lede .go{grid-column:11/13;justify-self:end;font-size:13px}
+
+/* image fields */
+.ph{position:relative;overflow:hidden;background:var(--bg,#1a1714);isolation:isolate}
+.ph i{position:absolute;border-radius:50%;filter:blur(var(--b,40px));opacity:var(--o,.9)}
+.ph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.28;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph .cap{position:absolute;left:12px;bottom:10px;z-index:3;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.ph .tag{position:absolute;right:12px;top:10px;z-index:3;font-size:11px;color:rgba(255,255,255,.75)}
+
+.reel{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:0 var(--gut)}
+.reel .ph{aspect-ratio:4/3}
+.reel .ph.tall{aspect-ratio:auto}
+.reel .meta{display:flex;justify-content:space-between;padding:8px var(--gut) 0;font-size:12px;color:var(--mute)}
+
+/* numbers */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:clamp(56px,8vw,100px) var(--gut) 0}
+.fig{padding:22px 18px 22px 0;display:flex;flex-direction:column;gap:10px}
+.fig+.fig{padding-left:18px;border-left:1px solid var(--line)}
+.fig b{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.04em;line-height:1}
+.fig span{font-size:13px;color:var(--mute);max-width:24ch}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:clamp(72px,10vw,140px) var(--gut) 28px;align-items:end}
+.sh h2{grid-column:1/8;font-size:clamp(40px,5.6vw,88px)}
+.sh h2 sup{font-size:.22em;letter-spacing:0;vertical-align:top;position:relative;top:.4em;margin-left:4px;color:var(--mute)}
+.sh p{grid-column:9/13;font-size:14px;max-width:42ch}
+
+/* index list */
+.index{margin:0 var(--gut);border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:60px 1.4fr 1fr 1fr 24px;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s}
+.index a:hover{padding-left:10px}
+.index .t{font-family:var(--display);font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;font-weight:500}
+.index .arr{justify-self:end}
+
+/* case */
+.case{padding:clamp(64px,9vw,120px) var(--gut) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;scroll-margin-top:60px}
+.case .no{grid-column:1/2;font-family:var(--display);font-size:clamp(32px,3.6vw,54px);color:#B9B6B0;letter-spacing:-.04em;line-height:1}
+.case .head{grid-column:2/7;display:flex;flex-direction:column;gap:28px}
+.case h3{font-size:clamp(40px,5vw,76px)}
+.case .niche{font-size:14px;color:var(--mute)}
+.case .pic{grid-column:7/13;grid-row:1/4;aspect-ratio:4/5}
+.case .spec{grid-column:2/7;display:grid;grid-template-columns:110px 1fr;gap:0 16px;margin-top:20px}
+.spec .k{font-size:12px;color:var(--mute);padding-top:9px}
+.spec table{width:100%;border-collapse:collapse;font-size:13px}
+.spec td{border-top:1px solid var(--line);padding:7px 0;vertical-align:top}
+.spec td:first-child{color:var(--mute);width:34%;padding-right:12px}
+.spec tr:last-child td{border-bottom:1px solid var(--line)}
+.spec ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.case .info{grid-column:2/7;display:grid;grid-template-columns:110px 1fr;gap:0 16px;margin-top:8px}
+.case .info p{font-size:15px;max-width:52ch}
+.results{grid-column:2/13;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.res{background:#E9E7E3;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px}
+.res b{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.04em;line-height:1}
+.res span{font-size:13px;max-width:30ch}
+.res.dark{background:var(--night);color:#F3F2EF}
+.res.dark span{color:#B7B2AA}
+.ig{grid-column:2/13;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;margin-top:8px}
+.ig a{border-bottom:1px solid var(--ink)}
+
+.ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.hero2{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:clamp(40px,6vw,88px) var(--gut) 0;align-items:end}
+.htxt{grid-column:1/8;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px);padding-bottom:28px}
+.htxt .side{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}
+.htxt .side b{color:var(--ink);font-weight:500}
+.htxt h1{font-size:clamp(42px,6vw,104px)}
+.htxt h1 span{color:var(--mute)}
+.htxt p{font-size:clamp(16px,1.4vw,18px);line-height:1.45;max-width:52ch}
+.htxt .go{font-size:13px}
+.portrait{grid-column:8/13;margin:0}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;display:block;background:#111}
+.portrait figcaption{display:flex;justify-content:space-between;padding-top:8px}
+@media (max-width:900px){.htxt,.portrait{grid-column:1/-1}}
+/* gallery */
+.tabs{display:flex;gap:18px;flex-wrap:wrap;margin:0 var(--gut) 18px;font-family:var(--display);font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em}
+.tabs button{background:none;border:0;font:inherit;color:#B9B6B0;cursor:pointer;padding:0}
+.tabs button.on{color:var(--ink)}
+.tabs button sup{font-size:.5em;margin-left:2px}
+.gal{columns:4 220px;column-gap:8px;margin:0 var(--gut)}
+.it{break-inside:avoid;margin-bottom:8px;cursor:zoom-in;display:block;width:100%;border:0;padding:0;background:none;text-align:left}
+.it .ph{width:100%}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;z-index:1}
+.it .lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);padding:6px 0 0}
+.it[hidden]{display:none}
+.play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.35)}
+.r45{aspect-ratio:4/5}.r916{aspect-ratio:9/16}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}
+
+/* AI */
+.ai{margin-top:clamp(80px,11vw,150px);padding-bottom:clamp(56px,7vw,90px);background:
+  radial-gradient(60% 50% at 10% 0%,#DCE3F3 0%,transparent 70%),
+  radial-gradient(50% 40% at 95% 20%,#F1DCEB 0%,transparent 70%),
+  radial-gradient(60% 50% at 60% 100%,#DDF0EA 0%,transparent 70%),#ECEBEF}
+.ai .sh{padding-top:clamp(64px,9vw,120px)}
+.ai .chip{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);border-radius:20px;padding:3px 10px;margin-bottom:18px;font-family:var(--body);font-weight:500}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:40px var(--gut) 14px;border-top:1px solid var(--ink);padding-top:12px}
+.sub h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em}
+.sub span{font-size:13px;color:var(--mute);max-width:44ch;text-align:right}
+.aig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 var(--gut)}
+.aiv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 var(--gut)}
+.offer{margin:48px var(--gut) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.offer .k{grid-column:1/4;font-size:12px;color:var(--mute);padding-top:9px}
+.offer table{grid-column:4/13;width:100%;border-collapse:collapse;font-size:14px}
+.offer td{border-top:1px solid rgba(20,20,19,.18);padding:12px 0;vertical-align:top}
+.offer td:first-child{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.015em;width:42%;padding-right:16px}
+.offer tr:last-child td{border-bottom:1px solid rgba(20,20,19,.18)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(15,13,11,.94);display:none;align-items:center;justify-content:center;padding:48px 16px}
+.lb.open{display:flex}
+.lb img,.lb video{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:14px;cursor:pointer;font-family:var(--body)}
+
+/* approach (dark) */
+.dark-sec{background:var(--night);color:#EDEAE4;margin-top:clamp(80px,11vw,150px);padding-bottom:clamp(64px,8vw,110px)}
+.dark-sec .sh p{color:#A39E96}
+.dark-sec .sh h2 sup{color:#7c776f}
+.prin{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 var(--gut);border-top:1px solid #2E2A26}
+.pr{padding:22px 20px 8px 0;display:flex;flex-direction:column;gap:14px}
+.pr+.pr{padding-left:20px;border-left:1px solid #2E2A26}
+.pr .n{font-size:12px;color:var(--amber)}
+.pr h4{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.pr p{font-size:14px;color:#A39E96;max-width:34ch}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:48px var(--gut) 0}
+.strip .ph{aspect-ratio:3/4}
+
+/* stack */
+.stack{margin:0 var(--gut);border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .c{grid-column:1/2;font-size:12px;color:var(--mute);padding-top:4px}
+.row h4{grid-column:2/6;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.025em;line-height:1.1}
+.row p{grid-column:7/13;font-size:14px;max-width:56ch}
+
+/* contact */
+.contact{padding:clamp(80px,11vw,150px) var(--gut) 24px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.contact h2{grid-column:1/10;font-size:clamp(48px,8.4vw,140px)}
+.contact h2 span{color:var(--mute)}
+.contact .txt{grid-column:1/6;font-size:16px;max-width:46ch;margin-top:24px}
+.links{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--ink)}
+.links a{padding:20px 18px 20px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);transition:background .2s}
+.links a+a{padding-left:18px;border-left:1px solid var(--line)}
+.links a:hover{background:#E9E7E3}
+.links .v{font-family:var(--display);font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em;font-weight:500}
+.links .k{font-size:12px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px var(--gut) 28px;font-size:12px;color:var(--mute)}
+
+/* responsive */
+@media (max-width:900px){
+  .bar{grid-template-columns:1fr auto}
+  .bar .clock,.bar .nav{display:none}
+  .hero .side,.hero h1,.lede p,.lede .go,.sh h2,.sh p,.case .no,.case .head,.case .pic,.case .spec,.case .info,.results,.ig,.row .c,.row h4,.row p,.contact h2,.contact .txt{grid-column:1/-1}
+  .case .pic{grid-row:auto}
+  .lede .go{justify-self:start}
+  .figs{grid-template-columns:repeat(2,1fr)}
+  .fig:nth-child(3){padding-left:0;border-left:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  .prin,.strip{grid-template-columns:repeat(2,1fr)}
+  .pr:nth-child(3){padding-left:0;border-left:0}
+  .reel{grid-template-columns:1fr 1fr}
+  .reel .ph:first-child{grid-column:1/-1}
+  .index a{grid-template-columns:40px 1fr 24px}
+  .index a .hide{display:none}
+  .results{grid-template-columns:1fr}
+  .aig,.aiv{grid-template-columns:repeat(2,1fr)}
+  .offer .k,.offer table{grid-column:1/-1}
+  .sub{flex-direction:column}.sub span{text-align:left}
+  .links{grid-template-columns:1fr}
+  .links a+a{padding-left:0;border-left:0}
+}
+@media (max-width:480px){
+  .case .spec,.case .info{grid-template-columns:1fr}
+  .prin{grid-template-columns:1fr}
+  .pr+.pr{padding-left:0;border-left:0;border-top:1px solid #2E2A26}
+}
+
+/* === DARK WARM (lp-style) THEME === */
+:root{--paper:#0E0D0C;--ink:#F3EEE8;--mute:#8F877F;--line:#2A2522;--card:#191614;--acc:#F07A3A;--amber:#F07A3A;
+  --display:"Manrope","Helvetica Neue",Arial,sans-serif;--body:"Manrope","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+body{background:radial-gradient(80% 40% at 50% 0%,rgba(240,122,58,.10),transparent 70%),var(--paper);padding-bottom:110px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.03em}
+header{background:rgba(14,13,12,.82);border-bottom-color:var(--line)}
+.brand2{display:flex;align-items:center;gap:12px;min-width:0}
+.brand2 img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.brand2 span{display:flex;flex-direction:column;min-width:0}
+.brand2 b{font-weight:700;font-size:15px;white-space:nowrap}
+.brand2 small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{grid-template-columns:auto 1fr auto auto}
+.cta{border:0;background:var(--acc);color:#140c07;font-weight:700;padding:9px 16px;border-radius:999px}
+.htxt h1 span,.contact h2 span{color:var(--acc)}
+.htxt .side span:last-child{color:var(--acc);text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600}
+.portrait img{border-radius:28px}
+.figs{border:1px solid var(--line);border-radius:28px;background:var(--card);padding:0 20px}
+.fig b{color:var(--ink)}
+.sh h2 sup{color:var(--acc)}
+.index{border-top-color:var(--line)}
+.index a:hover .t{color:var(--acc)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:32px;margin:40px var(--gut) 0;padding:clamp(24px,4vw,48px)}
+.case:hover{border-color:rgba(240,122,58,.55)}
+.case .no{color:var(--acc);font-size:12px;letter-spacing:.14em;font-weight:700}
+.case .no::after{content:" · КЕЙС"}
+.case .niche{color:var(--acc);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}
+.case .pic{border-radius:22px}
+.res{background:#211d1a;border-radius:20px}
+.res.dark{background:linear-gradient(135deg,#F07A3A,#C9542A);color:#160b05}.res.dark span{color:#3a1a0a}
+.spec td{border-color:var(--line)}
+.ig{border-bottom:0;border-top:1px solid var(--line);padding-top:18px}
+.ig a{border-bottom-color:var(--acc)}
+.ph{border-radius:20px}
+.tabs button{color:#5a534d}.tabs button.on{color:var(--acc)}
+.ai{background:radial-gradient(70% 50% at 80% 0%,rgba(240,122,58,.16),transparent 70%),#121110;border-radius:36px;margin-left:8px;margin-right:8px}
+.ai .chip{border-color:var(--acc);color:var(--acc)}
+.sub{border-top-color:var(--line)}
+.offer td{border-color:var(--line)}
+.dark-sec{background:transparent}
+.prin{border-top:0;gap:12px}
+.pr,.pr+.pr{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.pr .n{color:var(--acc);font-weight:700}
+.stack{border-top-color:var(--line)}
+.row .c{color:var(--acc)}
+.links{border-top:0;gap:12px}
+.links a,.links a+a{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.links a:hover{border-color:var(--acc);background:var(--card)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(560px,calc(100% - 24px));padding:8px;border-radius:28px;background:rgba(28,24,21,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #3a302a;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:20px;font-size:12px;font-weight:600;color:#B9B0A8}
+.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.dock a.go2{background:linear-gradient(135deg,#F59A5C,#E2652C);color:#1a0d06}
+@media (max-width:900px){.bar .cta{display:none}.case{margin:24px 12px 0;padding:20px}.case .head,.case .pic,.case .spec,.results,.ig{grid-column:1/-1}}
+
+/* === BLACK + NEON RED (YouTube-course style) === */
+:root{--paper:#0A0A0B;--ink:#F4F4F5;--mute:#8A8A90;--line:#232326;--card:#141416;--acc:#FF2A2A;--amber:#FF2A2A}
+body{background:radial-gradient(70% 30% at 50% 0%,rgba(255,42,42,.14),transparent 70%),radial-gradient(40% 25% at 100% 40%,rgba(255,42,42,.07),transparent 70%),var(--paper)}
+header{background:rgba(10,10,11,.85)}
+
+.cta{background:var(--acc);color:#fff;box-shadow:0 0 24px rgba(255,42,42,.45)}
+.htxt h1 span,.contact h2 span{color:var(--acc);text-shadow:0 0 34px rgba(255,42,42,.45)}
+.htxt .side span:last-child{color:var(--acc)}
+.portrait img{box-shadow:0 0 0 1px #2a2a2e,0 30px 80px -20px rgba(255,42,42,.35)}
+.sh h2 sup,.case .no,.row .c,.pr .n,.case .niche{color:var(--acc)}
+.case{background:var(--card)}
+.case:hover{border-color:rgba(255,42,42,.6);box-shadow:0 0 40px -10px rgba(255,42,42,.35)}
+.case .pic{box-shadow:0 20px 60px -25px rgba(255,42,42,.5)}
+.res{background:#1C1C1F}
+.res.dark{background:linear-gradient(135deg,#FF3B3B,#C90F15);color:#fff;box-shadow:0 10px 40px -10px rgba(255,42,42,.55)}.res.dark span{color:#ffe1e1}
+.ig a{border-bottom-color:var(--acc)}
+.tabs button.on{color:var(--acc)}
+.ai{background:radial-gradient(70% 50% at 85% 0%,rgba(255,42,42,.15),transparent 70%),#0F0F11}
+.ai .chip{border-color:var(--acc);color:var(--acc)}
+.links a:hover,.pr:hover{border-color:var(--acc)}
+.dock{background:rgba(18,18,20,.9);border-color:#2a2a2e}
+.dock a{color:#a5a5ab}
+.dock a.go2{background:linear-gradient(135deg,#FF4040,#D6141A);color:#fff;box-shadow:0 0 24px rgba(255,42,42,.45)}
+
+/* === CALM-DOWN PASS === */
+:root{--acc:#E5392F;--line:#1E1E21;--card:#131315;--mute:#8C8C92}
+body{background:radial-gradient(70% 28% at 50% 0%,rgba(229,57,47,.07),transparent 70%),var(--paper)}
+.htxt h1 span,.contact h2 span{text-shadow:none}
+.cta,.dock a.go2,.res.dark,.case:hover,.case .pic,.portrait img{box-shadow:none}
+.portrait img{box-shadow:0 0 0 1px #222}
+.res.dark{background:var(--acc)}
+.dock a.go2{background:var(--acc)}
+.htxt .side span:last-child,.case .niche{color:var(--mute);text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+.case .no,.sh h2 sup,.row .c,.pr .n{letter-spacing:.06em}
+.case:hover{border-color:#2c2c30}
+.ph::after{opacity:.12}
+.ph:has(img)::after{opacity:0}
+.res{background:#1A1A1D}
+.links a:hover,.pr:hover{border-color:#3a3a3f}
+
+/* darkened case covers */
+.case .pic img{filter:brightness(.72) saturate(.9) contrast(1.05)}
+.case .pic::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,10,11,.35) 0%,rgba(10,10,11,0) 30%,rgba(10,10,11,0) 50%,rgba(10,10,11,.88) 100%)}
+.case .pic .cap{font-size:15px;font-weight:600;color:#fff;left:20px;bottom:18px}
+.case .pic .tag{font-size:11px;color:rgba(255,255,255,.85);right:16px;top:14px;background:rgba(10,10,11,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px}
+.case .pic{transition:transform .4s}
+.case .pic img{transition:filter .4s}
+.case:hover .pic img{filter:brightness(.85) saturate(1) contrast(1.05)}
+
+/* glow back on CTA + red stat plates */
+.res.dark{background:linear-gradient(135deg,#EF4A3F,#C4161C);box-shadow:0 10px 36px -10px rgba(229,57,47,.55)}
+.dock a.go2{background:linear-gradient(135deg,#EF4A3F,#D01E22);box-shadow:0 0 18px rgba(229,57,47,.4)}
+.cta{background:linear-gradient(135deg,#EF4A3F,#D01E22);box-shadow:0 0 16px rgba(229,57,47,.35)}
+
+/* solid red + brighter glow */
+.res.dark{background:var(--acc);box-shadow:0 12px 44px -8px rgba(229,57,47,.75)}
+.dock a.go2{background:var(--acc);box-shadow:0 0 26px rgba(229,57,47,.65)}
+.cta{background:var(--acc);box-shadow:0 0 22px rgba(229,57,47,.6)}
+
+.brand2 img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px #2a2a2e}
+.brand2{gap:10px}
+
+.ic{width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.play .ic{margin-left:2px}
+.dock svg{stroke-width:1.5}
+
+.aig{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.aig{grid-template-columns:repeat(2,1fr)}}
+
+.aiv{grid-template-columns:repeat(2,1fr)}
+.r169{aspect-ratio:16/9}
+.ph.vert{background:#050505}
+.ph.vert video{object-fit:contain}
+.aiv .play{opacity:.85;pointer-events:none}
+@media (max-width:900px){.aiv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#top" class="brand2"><img src="assets/img/01.jpg" alt=""><span><b>Света Шарастепанова</b><small>SMM, съёмка и AI-контент для бизнеса</small></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#works" class="on">Кейсы</a><a href="#shoots">Съёмки</a><a href="#ai">AI</a><a href="#approach">Подход</a><a href="#contact">Контакт</a>
+    </nav>
+    <div class="clock small num" id="clock">Дананг</div>
+    <a href="#contact" class="cta">Обсудить проект</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero2">
+    <div class="htxt">
+      <div class="side">
+        <b>Света Шарастепанова</b>
+        <span>SMM-стратег и контент-мейкер · с 2020 года</span>
+        <span>Родом из Улан-Удэ, сейчас во Вьетнаме, Дананг</span>
+      </div>
+      <h1>Контент журнального уровня, <span>который продаёт.</span></h1>
+      <p>Веду соцсети бизнеса полным циклом: стратегия, смыслы, съёмка на профессиональную камеру, монтаж и аналитика. Заказчик получает дорогой визуал без отдельного бюджета на фотографа и мобилографа, а соцсети работают на запись и выручку.</p>
+      <a href="#works" class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg> Смотреть кейсы</a>
+    </div>
+    <figure class="portrait"><img src="assets/img/02.jpg" alt="Света Шарастепанова, портрет"><figcaption class="small mute"><span>Света Шарастепанова</span><span>Дананг, Вьетнам</span></figcaption></figure>
+  </section>
+
+  <section class="figs" aria-label="Цифры">
+    <div class="fig"><b class="num">5+</b><span>лет в коммерческом SMM и комплексном маркетинге</span></div>
+    <div class="fig"><b class="num">21 000+</b><span>целевых подписчиков в трёх кейсах ниже</span></div>
+    <div class="fig"><b class="num">100%</b><span>загрузка чартерных рейсов на Хайнань</span></div>
+    <div class="fig"><b class="num">1</b><span>человек на весь цикл: от идеи до съёмки и продаж</span></div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="sh" id="works">
+    <h2>Избранные работы<sup class="num">(03)</sup></h2>
+    <p class="mute">Туризм, этнокультура, автодетейлинг. В каждом проекте снимала и монтировала контент сама.</p>
+  </section>
+
+  <nav class="index" aria-label="Список кейсов">
+    <a href="#case-1"><span class="small mute num">001</span><span class="t">Жассо Тур</span><span class="small hide">Туризм, международные путешествия</span><span class="small mute hide num">3 года</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a href="#case-2"><span class="small mute num">002</span><span class="t">Степной кочевник / Асагад</span><span class="small hide">Этнотуризм, загородный отдых</span><span class="small mute hide num">2 года</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a href="#case-3"><span class="small mute num">003</span><span class="t">Детейлинг-центр «Зевс»</span><span class="small hide">Детейлинг и автоуслуги</span><span class="small mute hide num">3 месяца</span><span class="arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </nav>
+
+  <!-- CASE 1 -->
+  <article class="case" id="case-1">
+    <div class="no num">01</div>
+    <div class="head">
+      <h3>Жассо Тур</h3>
+      <span class="niche">Туроператор · Улан-Удэ — Санья (Хайнань)</span>
+    </div>
+    <div class="ph pic"><img src="assets/img/03.jpg" alt="Багажная бирка с логотипом Жассо Тур на пляжной сумке, Хайнань"><span class="tag">Хайнань</span><span class="cap">Чартер Улан-Удэ — Санья</span>
+    </div>
+    <div class="spec">
+      <span class="k">Проект</span>
+      <table>
+        <tr><td>Ниша</td><td>Туризм и международные путешествия</td></tr>
+        <tr><td>Период</td><td class="num">3 года</td></tr>
+        <tr><td>Задачи</td><td><ul><li>Позиционировать бренд как главного туроператора региона</li><li>Поддержать запуск прямого чартера Улан-Удэ — Санья</li></ul></td></tr>
+        <tr><td>Сделано</td><td><ul><li>Пошаговая контент-стратегия запуска чартера, снятие страхов туристов: погода, визы, перелёт</li><li>SMM «Арт-Экспедиции», площадки на фестивале «Голос кочевников»</li><li>Коллаборации с Traveler’s Coffee, SPA «Баунти», аэропортом «Байкал»</li><li>Экспертные и развлекательные Reels, фотосессии, интерактивы</li></ul></td></tr>
+      </table>
+    </div>
+    <div class="results">
+      <div class="res dark"><b class="num">100%</b><span>регулярная загрузка рейсов на Хайнань</span></div>
+      <div class="res"><b class="num">+9 000</b><span>целевых подписчиков, покупающая аудитория</span></div>
+      <div class="res"><b>№ 1</b><span>главный медийный туроператор региона и лидер мнений</span></div>
+    </div>
+    <div class="ig"><span class="mute">Instagram проекта</span><a href="https://www.instagram.com/jassotour_baikal">@jassotour_baikal <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+  </article>
+
+  <!-- CASE 2 -->
+  <article class="case" id="case-2">
+    <div class="no num">02</div>
+    <div class="head">
+      <h3>Степной кочевник / Асагад</h3>
+      <span class="niche">Этнокомплекс · Культура и загородный отдых</span>
+    </div>
+    <div class="ph pic"><img src="assets/img/04.jpg" alt="Гостевые юрты этнокомплекса Асагад в степи"><span class="tag">Степь</span><span class="cap">Юрты · Обряды · Атмосфера</span>
+    </div>
+    <div class="spec">
+      <span class="k">Проект</span>
+      <table>
+        <tr><td>Ниша</td><td>Этнотуризм, загородный отдых, культура</td></tr>
+        <tr><td>Период</td><td class="num">2 года</td></tr>
+        <tr><td>Задачи</td><td><ul><li>Упаковать и продвинуть этнокомплекс с нуля</li><li>Популяризировать культурный туризм и привести поток гостей</li></ul></td></tr>
+        <tr><td>Сделано</td><td><ul><li>Смысловая концепция блога: традиции и обряды в связке с современным отдыхом</li><li>Серия вирусных Reels о культуре и мудрости предков с высокой долей сохранений и репостов</li><li>Съёмка на профессиональную камеру, передающая атмосферу степи</li></ul></td></tr>
+      </table>
+    </div>
+    <div class="results">
+      <div class="res dark"><b class="num">0 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> 10 000+</b><span>подписчиков за 2 года, полностью органический рост</span></div>
+      <div class="res"><b>Sold out</b><span>полная загрузка юрт и экскурсий</span></div>
+      <div class="res"><b>Must-visit</b><span>ключевая локация для туристов и жителей республики</span></div>
+    </div>
+    <div class="ig"><span class="mute">Instagram проекта</span><a href="https://www.instagram.com/stepnoykochevnik">@stepnoykochevnik <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+  </article>
+
+  <!-- CASE 3 -->
+  <article class="case" id="case-3">
+    <div class="no num">03</div>
+    <div class="head">
+      <h3>Детейлинг-центр «Зевс»</h3>
+      <span class="niche">Детейлинг-центр · Спринт</span>
+    </div>
+    <div class="ph pic"><img src="assets/img/05.jpg" alt="Логотип детейлинг-центра Зевс на глянцевом капоте с каплями воды"><span class="tag">Макро</span><span class="cap">Оклейка · Полировка · Керамика</span>
+    </div>
+    <div class="spec">
+      <span class="k">Проект</span>
+      <table>
+        <tr><td>Ниша</td><td>Детейлинг: оклейка, полировка, керамика</td></tr>
+        <tr><td>Период</td><td class="num">3 месяца</td></tr>
+        <tr><td>Задачи</td><td><ul><li>Привести клиентов на услуги с высоким чеком в несезон</li><li>Быстро собрать целевую автоаудиторию</li></ul></td></tr>
+        <tr><td>Сделано</td><td><ul><li>Эстетичная съёмка процессов на камеру с макродетализацией и «вкусным» монтажом</li><li>Контент-воронки, показывающие ценность защиты авто и окупаемость услуг</li><li>Работа с болями автовладельцев и офферами</li></ul></td></tr>
+      </table>
+    </div>
+    <div class="results">
+      <div class="res dark"><b class="num">100%</b><span>запись и полностью занятые боксы в несезон</span></div>
+      <div class="res"><b class="num">+2 000</b><span>целевых подписчиков за 3 месяца</span></div>
+      <div class="res"><b>Недели</b><span>столько ушло, чтобы вложения в SMM окупились</span></div>
+    </div>
+    <div class="ig"><span class="mute">Instagram проекта</span><a href="https://www.instagram.com/zeus.detailing.uu">@zeus.detailing.uu <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+  </article>
+
+  <!-- SHOOTS -->
+  <section class="sh" id="shoots">
+    <h2>Фото и видео<sup class="num">(12)</sup></h2>
+    <p class="mute">Фотосессии и видеосъёмки, которые я снимала сама на профессиональную камеру: бренды, эксперты, предметка, Reels.</p>
+  </section>
+  <div class="tabs" role="tablist" aria-label="Фильтр съёмок">
+    <button class="on" data-f="all" id="f-all">Все<sup class="num">12</sup></button>
+    <button data-f="photo" id="f-photo">Фотосессии<sup class="num">8</sup></button>
+    <button data-f="video" id="f-video">Видео<sup class="num">4</sup></button>
+  </div>
+  <div class="gal" id="gal">
+    <button class="it" data-t="photo"><div class="ph r45" style="--bg:#1b130d"><i style="width:55%;height:60%;left:20%;top:15%;background:#D99A5B;--b:40px"></i></div><span class="lbl"><span>Бренд-портрет</span><span class="num">001</span></span></button>
+    <button class="it" data-t="video"><div class="ph r916" style="--bg:#0f1418"><i style="width:80%;height:30%;left:10%;top:45%;background:#7FA3B4;--b:36px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Reels · Travel</span><span class="num">002</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r32" style="--bg:#d6cfc4"><i style="width:70%;height:60%;left:5%;top:30%;background:#A08466;--b:40px"></i></div><span class="lbl"><span>Предметная съёмка</span><span class="num">003</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r45" style="--bg:#c7c3bb"><i style="width:50%;height:70%;left:25%;top:20%;background:#5E5A54;--b:38px"></i></div><span class="lbl"><span>Портрет эксперта</span><span class="num">004</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r11" style="--bg:#20160f"><i style="width:80%;height:24%;left:10%;top:50%;background:#E3B07A;--b:30px"></i></div><span class="lbl"><span>Интерьер · Свет</span><span class="num">005</span></span></button>
+    <button class="it" data-t="video"><div class="ph r916" style="--bg:#d9c59c"><i style="width:120%;height:40%;left:-10%;top:60%;background:#8E6C33;--b:44px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Видео · Степь</span><span class="num">006</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r45" style="--bg:#bfcfd2"><i style="width:90%;height:50%;left:5%;top:45%;background:#3E7E88;--b:40px"></i></div><span class="lbl"><span>Lifestyle</span><span class="num">007</span></span></button>
+    <button class="it" data-t="video"><div class="ph r916" style="--bg:#0e0f11"><i style="width:80%;height:12%;left:10%;top:44%;background:#E6EBEF;--b:16px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Reels · Детейлинг</span><span class="num">008</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r32" style="--bg:#efe7da"><i style="width:40%;height:50%;left:50%;top:20%;background:#C77F46;--b:34px"></i></div><span class="lbl"><span>Еда и напитки</span><span class="num">009</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r45" style="--bg:#18120e"><i style="width:40%;height:60%;left:30%;top:25%;background:#B5764A;--b:36px"></i></div><span class="lbl"><span>Fashion</span><span class="num">010</span></span></button>
+    <button class="it" data-t="video"><div class="ph r916" style="--bg:#1a120c"><i style="width:60%;height:40%;left:20%;top:30%;background:#E9A35A;--b:40px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Видео · Событие</span><span class="num">011</span></span></button>
+    <button class="it" data-t="photo"><div class="ph r11" style="--bg:#cfd3d6"><i style="width:60%;height:60%;left:20%;top:20%;background:#8C98A1;--b:38px"></i></div><span class="lbl"><span>Репортаж</span><span class="num">012</span></span></button>
+  </div>
+
+  <!-- AI -->
+  <section class="ai" id="ai">
+    <div class="sh">
+      <h2><span class="chip">AI-продакшн</span><br>Фотосессии и ролики без студии</h2>
+      <p>Создаю с помощью нейросетей фотосессии и рекламные ролики. Не нужны локация, модели и выезд, поэтому быстро и дешевле классической съёмки. Подходит для рекламы, каталога и соцсетей.</p>
+    </div>
+
+    <div class="sub"><h3>AI-фотосессии</h3><span>Портреты по вашим фото, предметка, кампейн-визуалы</span></div>
+    <div class="aig">
+      <button class="it"><div class="ph r45"><img src="assets/img/06.jpg" alt="AI-фото: бурятские позы на керамической тарелке в ресторане"></div><span class="lbl"><span>Фото для меню ресторана</span><span class="num">A1</span></span></button>
+      <button class="it"><div class="ph r45"><img src="assets/img/07.jpg" alt="AI-фото: мохито в полосе жёсткого света на чёрном фоне"></div><span class="lbl"><span>Реклама напитка</span><span class="num">A2</span></span></button>
+      <button class="it"><div class="ph r45"><img src="assets/img/08.jpg" alt="AI-концепт для Byredo: флакон Blanche со смазом в холодном свете"></div><span class="lbl"><span>Концепт для Byredo</span><span class="num">A3</span></span></button>
+      <button class="it"><div class="ph r45"><img src="assets/img/09.jpg" alt="AI-фото: коктейль с пеной, бармен кладёт бадьян пинцетом"></div><span class="lbl"><span>Контент для бара</span><span class="num">A4</span></span></button>
+          <button class="it"><div class="ph r45"><img src="assets/img/10.jpg" alt="AI-фото: реклама одежды, девушка в чёрном жакете и белой рубашке со шлейфом движения"></div><span class="lbl"><span>Портретная фотосессия</span><span class="num">A5</span></span></button>
+      <button class="it"><div class="ph r45"><img src="assets/img/11.jpg" alt="AI-концепт для Gentle Monster: очки без оправы со смазом в холодном свете"></div><span class="lbl"><span>Концепт для Gentle Monster</span><span class="num">A6</span></span></button>
+    </div>
+
+    <div class="sub"><h3>AI-рекламные ролики</h3><span>Ролики со сценарием, AI-героями, озвучкой и монтажом</span></div>
+    <div class="aiv">
+      <button class="it"><div class="ph r169"><video src="assets/video/v1.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Чингисхан и беркутчи: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Историческая притча</span><span class="num">V1</span></span></button>
+      <button class="it"><div class="ph r169"><video src="assets/video/v2.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка и внук в степи: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Сторителлинг с героем</span><span class="num">V2</span></span></button>
+      <button class="it"><div class="ph r169"><video src="assets/video/v3.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка-пилот: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Вирусный сюжет</span><span class="num">V3</span></span></button>
+      <button class="it"><div class="ph r169 vert"><video src="assets/video/v4.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка в бурятском костюме в Париже: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Влог-формат</span><span class="num">V4</span></span></button>
+    </div>
+
+    <div class="offer">
+      <span class="k">Что могу сделать для вас</span>
+      <table>
+        <tr><td>AI-фотосессия эксперта</td><td>Серия портретов в нужных образах и локациях по вашим обычным фото</td></tr>
+        <tr><td>AI-предметка</td><td>Товар в рекламных сценах без студии и реквизита</td></tr>
+        <tr><td>Рекламный AI-ролик</td><td>Сценарий, генерация, монтаж и звук: готовый ролик для Reels или таргета</td></tr>
+        <tr><td>Визуалы для кампаний</td><td>Баннеры, обложки, ключевые визуалы в едином стиле бренда</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="dark-sec" id="approach" style="margin-top:0">
+    <div class="sh">
+      <h2>Подход<sup class="num">(04)</sup></h2>
+      <p>Красивые посты сами по себе ничего не продают. Поэтому визуал всегда идёт вместе со стратегией и цифрами.</p>
+    </div>
+    <div class="prin">
+      <div class="pr"><span class="n num">01</span><h4>Маркетинг, а не просто посты</h4><p>Связываю соцсети с продажами, записью клиентов и реальной выручкой бизнеса.</p></div>
+      <div class="pr"><span class="n num">02</span><h4>Visual & Production</h4><p>Съёмка на профессиональную камеру, кинематографичные Reels, работа со светом и цветом. Бренд выглядит дороже конкурентов.</p></div>
+      <div class="pr"><span class="n num">03</span><h4>Глубина смыслов</h4><p>Анализ ЦА, контент-воронки, отработка возражений и выращивание адвокатов бренда.</p></div>
+      <div class="pr"><span class="n num">04</span><h4>Онлайн + офлайн</h4><p>Крупные инфоповоды, розыгрыши, кросс-маркетинг и выставки, которые усиливают соцсети.</p></div>
+    </div>
+    <div class="strip">
+      <div class="ph"><img src="assets/img/12.jpg" alt="Камера Sony в луче света"><span class="cap">Свет</span></div>
+      <div class="ph"><img src="assets/img/13.jpg" alt="Стеклянные призмы и радуга на тёмном камне"><span class="cap">Цвет</span></div>
+      <div class="ph"><img src="assets/img/14.jpg" alt="Девушка в белой рубашке кружится, смаз движения"><span class="cap">Движение</span></div>
+      <div class="ph"><img src="assets/img/15.jpg" alt="Юрта ночью в степи со светом из двери"><span class="cap">Атмосфера</span></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="sh" id="stack">
+    <h2>Стек и навыки</h2>
+    <p class="mute">Закрываю всё, на что обычно нанимают трёх-четырёх специалистов.</p>
+  </section>
+  <div class="stack">
+    <div class="row"><span class="c num">(A)</span><h4>Production</h4><p>Профессиональная фото- и видеосъёмка на камеру, постановка света, работа со звуком, монтаж любой сложности в CapCut.</p></div>
+    <div class="row"><span class="c num">(B)</span><h4>Strategy & Copywriting</h4><p>Маркетинговые стратегии, контент-планы, продающие и вовлекающие тексты.</p></div>
+    <div class="row"><span class="c num">(C)</span><h4>Analytics & Ads</h4><p>Анализ ERR, охватов и конверсий, настройка продвижения, конкурсы и кросс-промо.</p></div>
+    <div class="row"><span class="c num">(D)</span><h4>AI-Tools</h4><p>ChatGPT, Claude и Midjourney для сценариев, маркетинговых исследований и генерации идей. Быстрее производство, ниже стоимость для клиента.</p></div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Обсудим ваш проект? <span>Беру полный цикл.</span></h2>
+    <p class="txt">От идеи и профессиональной съёмки до реальных продаж. Напишите в Telegram или WhatsApp, расскажите о бизнесе и задаче, и я предложу стратегию.</p>
+    <div class="links">
+      <a href="https://t.me/shetlann"><span class="k">Telegram</span><span class="v">@shetlann <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a href="https://www.instagram.com/shetlann"><span class="k">Instagram</span><span class="v">@shetlann <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a href="https://wa.me/79148321685"><span class="k">Телефон · WhatsApp · Telegram · Max</span><span class="v num">+7 914 832-16-85</span></a>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Быстрая навигация">
+  <a href="#works"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16"/></svg>Кейсы</a>
+  <a href="#shoots"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Съёмки</a>
+  <a href="#ai"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>AI</a>
+  <a href="#contact" class="go2"><svg viewBox="0 0 24 24"><path d="M4 12h15 M13 6l6 6-6 6"/></svg>Связаться</a>
+</nav>
+<footer>
+  <span>© <span class="num">2026</span> Света Шарастепанова</span>
+  <span>SMM · Visual · Production</span>
+  <a href="#top">Наверх <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр"><button id="lb-x">Закрыть <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lb-c"></div></div>
+<script>
+(function(){
+  /* filters */
+  var btns=[].slice.call(document.querySelectorAll('.tabs button'));
+  var items=[].slice.call(document.querySelectorAll('#gal .it'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.toggle('on',x===b);});
+    var f=b.dataset.f;
+    items.forEach(function(it){it.hidden=!(f==='all'||it.dataset.t===f);});
+  });});
+  /* lightbox: opens real photos/videos once they are added */
+  var lb=document.getElementById('lb'),lc=document.getElementById('lb-c');
+  function close(){lb.classList.remove('open');lc.innerHTML='';}
+  document.addEventListener('click',function(e){
+    var it=e.target.closest&&e.target.closest('.it');
+    if(!it)return;
+    var m=it.querySelector('img,video');
+    if(!m)return;
+    var n;
+    if(m.tagName==='VIDEO'){n=document.createElement('video');n.src=m.currentSrc||m.src;n.controls=true;n.autoplay=true;n.playsInline=true;}
+    else{n=document.createElement('img');n.src=m.currentSrc||m.src;n.alt=m.alt||'';}
+    lc.appendChild(n);lb.classList.add('open');
+  });
+  document.getElementById('lb-x').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+(function(){
+  var el=document.getElementById('clock');
+  function tick(){
+    try{
+      var t=new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
+      el.textContent='Дананг '+t+' UTC+7';
+    }catch(e){el.textContent='Дананг, UTC+7';}
+  }
+  tick();setInterval(tick,1000);
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
