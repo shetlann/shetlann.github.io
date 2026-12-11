@@ -132,7 +132,6 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .tabs button{background:none;border:0;font:inherit;color:#B9B6B0;cursor:pointer;padding:0}
 .tabs button.on{color:var(--ink)}
 .tabs button sup{font-size:.5em;margin-left:2px}
-.gal{columns:4 220px;column-gap:8px;margin:0 var(--gut)}
 .it{break-inside:avoid;margin-bottom:8px;cursor:zoom-in;display:block;width:100%;border:0;padding:0;background:none;text-align:left}
 .it .ph{width:100%}
 .it img,.it video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;z-index:1}
@@ -158,7 +157,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .reel-thumb .play{top:auto;left:auto;right:8px;bottom:8px;transform:none;width:36px;height:36px;background:#fff;color:#141416;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
 .reel-thumb .play::before{content:"";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
 .reel-title{display:block;padding:8px 2px 0;font-size:14px;line-height:1.3}
-.photo-case-count{position:absolute;right:8px;bottom:8px;z-index:3;padding:5px 9px;border-radius:999px;background:#fff;color:#141416;font-size:12px;font-weight:600}
+.photo-gallery-wide .reel-track{grid-auto-columns:clamp(208px,67vw,320px)}
+.r43{aspect-ratio:4/3}
 
 /* AI */
 .ai{margin-top:clamp(80px,11vw,150px);padding-bottom:clamp(56px,7vw,90px);background:
@@ -537,171 +537,53 @@ h1,h2,h3,h4{text-wrap:balance}
 
   <!-- SHOOTS -->
   <section class="sh" id="shoots">
-    <h2>Фото и видео<sup class="num">(14)</sup></h2>
+    <h2>Фото и видео<sup class="num">(12)</sup></h2>
     <p class="mute">Фотосессии и видеосъёмки, которые я снимала сама на профессиональную камеру: бренды, эксперты, предметка, Reels.</p>
   </section>
   <div class="tabs" role="tablist" aria-label="Фильтр съёмок">
-    <button class="on" data-f="all" id="f-all">Все<sup class="num">14</sup></button>
+    <button class="on" data-f="all" id="f-all">Все<sup class="num">12</sup></button>
     <button data-f="photo" id="f-photo">Фотосессии<sup class="num">10</sup></button>
-    <button data-f="video" id="f-video">Видео<sup class="num">4</sup></button>
+    <button data-f="video" id="f-video">Видео<sup class="num">2</sup></button>
   </div>
   <section class="reels-gallery" id="photo-cases" data-t="photo" aria-labelledby="photo-cases-title">
     <div class="reels-gallery-heading">
-      <h3 id="photo-cases-title">Фотокейсы</h3>
+      <h3 id="photo-cases-title">Журнальная съёмка</h3>
       <div class="reels-gallery-arrows">
-        <button type="button" data-gallery-prev aria-controls="photo-case-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button type="button" data-gallery-next aria-controls="photo-case-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" data-gallery-prev aria-controls="photo-cases-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-cases-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </div>
-    <ul class="reel-track" id="photo-case-track">
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/editorial/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">10 фото</span></span>
-          <span class="reel-title">Журнальная съёмка</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/editorial/05.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/01.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/02.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/03.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/04.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/06.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/07.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/08.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/09.jpg" alt="">
-          <img src="assets/img/photo-cases/editorial/10.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/mongolia/cover.webp" alt="" width="854" height="480" loading="lazy"><span class="photo-case-count">10 фото</span></span>
-          <span class="reel-title">Монголия</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/mongolia/02.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/01.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/03.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/04.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/05.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/06.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/07.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/08.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/09.jpg" alt="">
-          <img src="assets/img/photo-cases/mongolia/10.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/catalog/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">7 фото</span></span>
-          <span class="reel-title">Каталожная съёмка</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/catalog/05.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/01.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/02.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/03.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/04.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/06.jpg" alt="">
-          <img src="assets/img/photo-cases/catalog/07.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/zam/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">6 фото</span></span>
-          <span class="reel-title">Съёмка для магазина Zam</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/zam/04.jpg" alt="">
-          <img src="assets/img/photo-cases/zam/01.jpg" alt="">
-          <img src="assets/img/photo-cases/zam/02.jpg" alt="">
-          <img src="assets/img/photo-cases/zam/03.jpg" alt="">
-          <img src="assets/img/photo-cases/zam/05.jpg" alt="">
-          <img src="assets/img/photo-cases/zam/06.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/ss-er/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">5 фото</span></span>
-          <span class="reel-title">Съёмка для ss.er</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/ss-er/02.jpg" alt="">
-          <img src="assets/img/photo-cases/ss-er/01.jpg" alt="">
-          <img src="assets/img/photo-cases/ss-er/03.jpg" alt="">
-          <img src="assets/img/photo-cases/ss-er/04.jpg" alt="">
-          <img src="assets/img/photo-cases/ss-er/05.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/wb-corsets/cover.webp" alt="" width="480" height="480" loading="lazy"><span class="photo-case-count">6 фото</span></span>
-          <span class="reel-title">Корсеты для Wildberries</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/wb-corsets/03.jpg" alt="">
-          <img src="assets/img/photo-cases/wb-corsets/01.jpg" alt="">
-          <img src="assets/img/photo-cases/wb-corsets/02.jpg" alt="">
-          <img src="assets/img/photo-cases/wb-corsets/04.jpg" alt="">
-          <img src="assets/img/photo-cases/wb-corsets/05.jpg" alt="">
-          <img src="assets/img/photo-cases/wb-corsets/06.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/wb/cover.webp" alt="" width="480" height="480" loading="lazy"><span class="photo-case-count">9 фото</span></span>
-          <span class="reel-title">Съёмка для Wildberries</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/wb/06.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/01.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/02.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/03.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/04.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/05.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/07.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/08.jpg" alt="">
-          <img src="assets/img/photo-cases/wb/09.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/pigglin/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">2 фото</span></span>
-          <span class="reel-title">Съёмка для pigglin</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/pigglin/01.jpg" alt="">
-          <img src="assets/img/photo-cases/pigglin/02.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/street/cover.webp" alt="" width="480" height="600" loading="lazy"><span class="photo-case-count">3 фото</span></span>
-          <span class="reel-title">Уличная фотосессия</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/street/01.jpg" alt="">
-          <img src="assets/img/photo-cases/street/02.jpg" alt="">
-          <img src="assets/img/photo-cases/street/03.jpg" alt="">
-        </template>
-      </li>
-      <li>
-        <button class="reel-thumb" type="button" aria-haspopup="dialog" aria-controls="lb">
-          <span class="ph r45"><img src="assets/img/photo-cases/backstage/cover.webp" alt="" width="640" height="480" loading="lazy"><span class="photo-case-count">10 фото</span></span>
-          <span class="reel-title">Бэкстейдж</span>
-        </button>
-        <template>
-          <img src="assets/img/photo-cases/backstage/02.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/01.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/03.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/04.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/05.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/06.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/07.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/08.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/09.jpg" alt="">
-          <img src="assets/img/photo-cases/backstage/10.jpg" alt="">
-        </template>
-      </li>
+    <ul class="reel-track" id="photo-cases-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/05.jpg" aria-label="Журнальная съёмка, фото 1 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/01.jpg" aria-label="Журнальная съёмка, фото 2 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/01.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/02.jpg" aria-label="Журнальная съёмка, фото 3 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/02.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/03.jpg" aria-label="Журнальная съёмка, фото 4 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/03.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/04.jpg" aria-label="Журнальная съёмка, фото 5 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/04.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/06.jpg" aria-label="Журнальная съёмка, фото 6 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/06.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/07.jpg" aria-label="Журнальная съёмка, фото 7 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/07.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/08.jpg" aria-label="Журнальная съёмка, фото 8 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/08.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/09.jpg" aria-label="Журнальная съёмка, фото 9 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/09.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/editorial/10.jpg" aria-label="Журнальная съёмка, фото 10 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/editorial/10.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
     </ul>
   </section>
   <section class="reels-gallery" id="fashion-reels-card" data-t="video" aria-labelledby="fashion-reels-title">
@@ -755,6 +637,47 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
     </ul>
   </section>
+  <section class="reels-gallery photo-gallery-wide" id="photo-mongolia" data-t="photo" aria-labelledby="photo-mongolia-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-mongolia-title">Монголия</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-mongolia-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-mongolia-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-mongolia-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/02.jpg" aria-label="Монголия, фото 1 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/cover.webp" alt="" width="854" height="480" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/01.jpg" aria-label="Монголия, фото 2 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/01.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/03.jpg" aria-label="Монголия, фото 3 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/03.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/04.jpg" aria-label="Монголия, фото 4 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/04.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/05.jpg" aria-label="Монголия, фото 5 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/05.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/06.jpg" aria-label="Монголия, фото 6 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/06.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/07.jpg" aria-label="Монголия, фото 7 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/07.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/08.jpg" aria-label="Монголия, фото 8 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/08.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/09.jpg" aria-label="Монголия, фото 9 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/09.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/mongolia/10.jpg" aria-label="Монголия, фото 10 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r169"><img src="assets/img/photo-cases/mongolia/10.webp" alt="" width="760" height="428" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
   <section class="reels-gallery" id="travel-reels-card" data-t="video" aria-labelledby="travel-reels-title">
     <div class="reels-gallery-heading">
       <div>
@@ -801,10 +724,238 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
     </ul>
   </section>
-  <div class="gal" id="gal">
-    <button class="it" data-t="video"><div class="ph r916" style="--bg:#0e0f11"><i style="width:80%;height:12%;left:10%;top:44%;background:#E6EBEF;--b:16px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Reels · Детейлинг</span><span class="num">008</span></span></button>
-    <button class="it" data-t="video"><div class="ph r916" style="--bg:#1a120c"><i style="width:60%;height:40%;left:20%;top:30%;background:#E9A35A;--b:40px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Видео · Событие</span><span class="num">011</span></span></button>
-  </div>
+  <section class="reels-gallery" id="photo-catalog" data-t="photo" aria-labelledby="photo-catalog-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-catalog-title">Каталожная съёмка</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-catalog-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-catalog-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-catalog-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/05.jpg" aria-label="Каталожная съёмка, фото 1 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/01.jpg" aria-label="Каталожная съёмка, фото 2 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/01.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/02.jpg" aria-label="Каталожная съёмка, фото 3 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/02.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/03.jpg" aria-label="Каталожная съёмка, фото 4 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/03.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/04.jpg" aria-label="Каталожная съёмка, фото 5 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/04.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/06.jpg" aria-label="Каталожная съёмка, фото 6 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/06.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/catalog/07.jpg" aria-label="Каталожная съёмка, фото 7 из 7" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/catalog/07.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-zam" data-t="photo" aria-labelledby="photo-zam-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-zam-title">Съёмка для магазина Zam</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-zam-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-zam-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-zam-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/04.jpg" aria-label="Съёмка для магазина Zam, фото 1 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/01.jpg" aria-label="Съёмка для магазина Zam, фото 2 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/01.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/02.jpg" aria-label="Съёмка для магазина Zam, фото 3 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/02.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/03.jpg" aria-label="Съёмка для магазина Zam, фото 4 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/03.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/05.jpg" aria-label="Съёмка для магазина Zam, фото 5 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/05.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/zam/06.jpg" aria-label="Съёмка для магазина Zam, фото 6 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/zam/06.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-ss-er" data-t="photo" aria-labelledby="photo-ss-er-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-ss-er-title">Съёмка для ss.er</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-ss-er-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-ss-er-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-ss-er-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/02.jpg" aria-label="Съёмка для ss.er, фото 1 из 5" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/ss-er/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/01.jpg" aria-label="Съёмка для ss.er, фото 2 из 5" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/ss-er/01.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/03.jpg" aria-label="Съёмка для ss.er, фото 3 из 5" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/ss-er/03.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/04.jpg" aria-label="Съёмка для ss.er, фото 4 из 5" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/ss-er/04.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/05.jpg" aria-label="Съёмка для ss.er, фото 5 из 5" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/ss-er/05.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-wb-corsets" data-t="photo" aria-labelledby="photo-wb-corsets-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-wb-corsets-title">Корсеты для Wildberries</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-wb-corsets-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-wb-corsets-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-wb-corsets-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/03.jpg" aria-label="Корсеты для Wildberries, фото 1 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/cover.webp" alt="" width="480" height="480" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/01.jpg" aria-label="Корсеты для Wildberries, фото 2 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/01.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/02.jpg" aria-label="Корсеты для Wildberries, фото 3 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/02.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/04.jpg" aria-label="Корсеты для Wildberries, фото 4 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/04.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/05.jpg" aria-label="Корсеты для Wildberries, фото 5 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/05.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/06.jpg" aria-label="Корсеты для Wildberries, фото 6 из 6" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/06.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-wb" data-t="photo" aria-labelledby="photo-wb-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-wb-title">Съёмка для Wildberries</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-wb-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-wb-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-wb-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/06.jpg" aria-label="Съёмка для Wildberries, фото 1 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/cover.webp" alt="" width="480" height="480" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/01.jpg" aria-label="Съёмка для Wildberries, фото 2 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/01.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/02.jpg" aria-label="Съёмка для Wildberries, фото 3 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/02.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/03.jpg" aria-label="Съёмка для Wildberries, фото 4 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/03.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/04.jpg" aria-label="Съёмка для Wildberries, фото 5 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/04.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/05.jpg" aria-label="Съёмка для Wildberries, фото 6 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/05.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/07.jpg" aria-label="Съёмка для Wildberries, фото 7 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/07.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/08.jpg" aria-label="Съёмка для Wildberries, фото 8 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/08.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/09.jpg" aria-label="Съёмка для Wildberries, фото 9 из 9" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r11"><img src="assets/img/photo-cases/wb/09.webp" alt="" width="620" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-pigglin" data-t="photo" aria-labelledby="photo-pigglin-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-pigglin-title">Съёмка для pigglin</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-pigglin-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-pigglin-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-pigglin-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/pigglin/01.jpg" aria-label="Съёмка для pigglin, фото 1 из 2" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/pigglin/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/pigglin/02.jpg" aria-label="Съёмка для pigglin, фото 2 из 2" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/pigglin/02.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="photo-street" data-t="photo" aria-labelledby="photo-street-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-street-title">Уличная фотосессия</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-street-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-street-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-street-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/street/01.jpg" aria-label="Уличная фотосессия, фото 1 из 3" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/street/cover.webp" alt="" width="480" height="600" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/street/02.jpg" aria-label="Уличная фотосессия, фото 2 из 3" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/street/02.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/street/03.jpg" aria-label="Уличная фотосессия, фото 3 из 3" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r45"><img src="assets/img/photo-cases/street/03.webp" alt="" width="496" height="620" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery photo-gallery-wide" id="photo-backstage" data-t="photo" aria-labelledby="photo-backstage-title">
+    <div class="reels-gallery-heading">
+      <h3 id="photo-backstage-title">Бэкстейдж</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="photo-backstage-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="photo-backstage-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="photo-backstage-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/02.jpg" aria-label="Бэкстейдж, фото 1 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/cover.webp" alt="" width="640" height="480" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/01.jpg" aria-label="Бэкстейдж, фото 2 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/01.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/03.jpg" aria-label="Бэкстейдж, фото 3 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/03.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/04.jpg" aria-label="Бэкстейдж, фото 4 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/04.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/05.jpg" aria-label="Бэкстейдж, фото 5 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/05.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/06.jpg" aria-label="Бэкстейдж, фото 6 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/06.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/07.jpg" aria-label="Бэкстейдж, фото 7 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/07.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/08.jpg" aria-label="Бэкстейдж, фото 8 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/08.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/09.jpg" aria-label="Бэкстейдж, фото 9 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/09.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/backstage/10.jpg" aria-label="Бэкстейдж, фото 10 из 10" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r43"><img src="assets/img/photo-cases/backstage/10.webp" alt="" width="760" height="570" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
 
   <!-- AI -->
   <section class="ai" id="ai">
@@ -945,6 +1096,7 @@ h1,h2,h3,h4{text-wrap:balance}
   function setupGallery(gallery){
     var track=gallery.querySelector('.reel-track');
     var cards=Array.from(track.querySelectorAll('.reel-thumb'));
+    var title=gallery.querySelector('h3').textContent;
     var galleryPrevious=gallery.querySelector('[data-gallery-prev]');
     var galleryNext=gallery.querySelector('[data-gallery-next]');
     function updateGalleryArrows(){
@@ -961,7 +1113,7 @@ h1,h2,h3,h4{text-wrap:balance}
     track.addEventListener('scroll',updateGalleryArrows,{passive:true});
     cards.forEach(function(button,index){
       button.addEventListener('click',function(){
-        if(gallery.dataset.t==='photo')openPhotos(button);
+        if(gallery.dataset.t==='photo')openPhotos(cards,button,index,title);
         else openReels(cards,button,index);
       });
     });
@@ -975,7 +1127,7 @@ h1,h2,h3,h4{text-wrap:balance}
   updateGalleryArrows();
   /* filters */
   var btns=[].slice.call(document.querySelectorAll('.tabs button'));
-  var items=document.querySelectorAll('.reels-gallery, #gal .it');
+  var items=document.querySelectorAll('.reels-gallery');
   btns.forEach(function(b){b.addEventListener('click',function(){
     btns.forEach(function(x){x.classList.toggle('on',x===b);});
     var f=b.dataset.f;
@@ -1011,8 +1163,7 @@ h1,h2,h3,h4{text-wrap:balance}
     lc.innerHTML='';
     if(galleryTrigger){galleryTrigger.focus();galleryTrigger=null;}
   }
-  function openPhotos(trigger){
-    var sources=trigger.parentElement.querySelector('template').content.querySelectorAll('img');
+  function openPhotos(sources,trigger,start,title){
     var panel=document.getElementById('photo-player').content.cloneNode(true);
     var viewer=panel.querySelector('.lb-photos');
     var stage=viewer.querySelector('.photo-stage');
@@ -1020,14 +1171,13 @@ h1,h2,h3,h4{text-wrap:balance}
     var counter=viewer.querySelector('.num');
     var previous=viewer.querySelector('[data-photo-prev]');
     var next=viewer.querySelector('[data-photo-next]');
-    var title=trigger.querySelector('.reel-title').textContent;
     var current=0,touchStart;
     function showPhoto(index){
       if(index<0||index>=sources.length)return;
       current=index;
       counter.textContent=(current+1)+' из '+sources.length;
       image.alt=title+', фото '+(current+1)+' из '+sources.length;
-      image.src=sources[current].src;
+      image.src=sources[current].dataset.src;
       previous.disabled=current===0;
       next.disabled=current===sources.length-1;
     }
@@ -1053,7 +1203,7 @@ h1,h2,h3,h4{text-wrap:balance}
     lc.appendChild(panel);
     lb.classList.add('open');
     galleryTrigger=trigger;
-    showPhoto(0);
+    showPhoto(start);
     viewer.focus();
   }
   function openReels(reelButtons,trigger,start){
