@@ -321,13 +321,13 @@ body{background:radial-gradient(70% 28% at 50% 0%,rgba(229,57,47,.07),transparen
 .links a:hover,.pr:hover{border-color:#3a3a3f}
 
 /* darkened case covers */
-.case .pic img{filter:brightness(.72) saturate(.9) contrast(1.05)}
-.case .pic::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,10,11,.35) 0%,rgba(10,10,11,0) 30%,rgba(10,10,11,0) 50%,rgba(10,10,11,.88) 100%)}
-.case .pic .cap{font-size:15px;font-weight:600;color:#fff;left:20px;bottom:18px}
+.case .pic img{filter:none}
+.case .pic::before{display:none}
+.case .pic .cap{font-size:15px;font-weight:600;color:#fff;left:20px;bottom:18px;text-shadow:0 1px 4px #000,0 2px 8px #000}
 .case .pic .tag{font-size:11px;color:rgba(255,255,255,.85);right:16px;top:14px;background:rgba(10,10,11,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px}
 .case .pic{transition:transform .4s}
 .case .pic img{transition:filter .4s}
-.case:hover .pic img{filter:brightness(.85) saturate(1) contrast(1.05)}
+.case:hover .pic img{filter:none}
 
 /* glow back on CTA + red stat plates */
 .res.dark{background:linear-gradient(135deg,#EF4A3F,#C4161C);box-shadow:0 10px 36px -10px rgba(229,57,47,.55)}
