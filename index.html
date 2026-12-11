@@ -140,12 +140,23 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .it[hidden]{display:none}
 .play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.35)}
 .r45{aspect-ratio:4/5}.r916{aspect-ratio:9/16}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}
-.reels-card{cursor:pointer;scroll-margin-top:96px}
-.reels-card .lbl{gap:8px;align-items:baseline;padding:0 0 10px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.25}
-.reels-card .lbl .num{color:var(--mute);font-size:11px;font-weight:400}
-.reels-card .ph{display:block;border-radius:14px}
-.reels-card .play{width:max-content;max-width:calc(100% - 24px);height:auto;min-height:46px;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:#141416;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:14px;font-weight:700}
-.reels-card .play .ic{width:16px;height:16px;fill:currentColor;stroke:none}
+.reels-gallery{margin:0 var(--gut) 32px;scroll-margin-top:96px}
+.reels-gallery[hidden]{display:none}
+.reels-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.reels-gallery-heading h3{font-size:clamp(20px,3vw,30px);line-height:1.1}
+.reels-gallery-arrows{display:flex;flex:none;gap:8px}
+.reels-gallery-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #39393d;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.reels-gallery-arrows button:disabled{opacity:.4;cursor:default}
+.reel-track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,49vw,214px);gap:12px;overflow-x:auto;padding:3px 0 10px;list-style:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#3c3c40 transparent}
+@media (prefers-reduced-motion:reduce){.reel-track{scroll-behavior:auto}}
+.reel-track>li{scroll-snap-align:start}
+.reel-thumb{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.reel-thumb:focus-visible{outline-offset:-3px}
+.reel-thumb .ph{display:block;border-radius:12px}
+.reel-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.reel-thumb .play{top:auto;left:auto;right:8px;bottom:8px;transform:none;width:36px;height:36px;background:#fff;color:#141416;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.reel-thumb .play::before{content:"";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.reel-title{display:block;padding:8px 2px 0;font-size:14px;line-height:1.3}
 
 /* AI */
 .ai{margin-top:clamp(80px,11vw,150px);padding-bottom:clamp(56px,7vw,90px);background:
@@ -516,11 +527,58 @@ h1,h2,h3,h4{text-wrap:balance}
     <button data-f="photo" id="f-photo">Фотосессии<sup class="num">8</sup></button>
     <button data-f="video" id="f-video">Видео<sup class="num">4</sup></button>
   </div>
+  <section class="reels-gallery" id="fashion-reels-card" data-t="video" aria-labelledby="fashion-reels-title">
+    <div class="reels-gallery-heading">
+      <h3 id="fashion-reels-title">Рилсы для магазинов одежды</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="fashion-reel-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="fashion-reel-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="fashion-reel-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/04.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/cover.webp" alt="" width="540" height="960" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Весенняя коллекция</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/05.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/05.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Ветровки</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/06.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/06.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Старт продаж · Гончарова</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/07.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/07.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Стилизация светлых образов</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/08.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/08.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Тизер «Вода»</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/09.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/09.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Тизер «Воздух»</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/10.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/10.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Тизер «Земля»</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Ролик 1</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/02.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Ролик 2</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/fashion-reels/03.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/fashion-reels/03.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Ролик 3</span>
+      </button></li>
+    </ul>
+  </section>
   <div class="gal" id="gal">
-    <button class="it reels-card" id="fashion-reels-card" data-t="video" data-reels="fashion-reels" aria-haspopup="dialog" aria-controls="lb">
-      <span class="lbl"><span>Рилсы для магазинов одежды</span><span class="num">10 роликов</span></span>
-      <span class="ph r45"><img src="assets/video/fashion-reels/cover.webp" alt="" width="540" height="960" loading="lazy"><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Смотреть ролики</span></span>
-    </button>
     <button class="it" data-t="photo"><div class="ph r45" style="--bg:#1b130d"><i style="width:55%;height:60%;left:20%;top:15%;background:#D99A5B;--b:40px"></i></div><span class="lbl"><span>Бренд-портрет</span><span class="num">001</span></span></button>
     <button class="it" data-t="photo"><div class="ph r32" style="--bg:#d6cfc4"><i style="width:70%;height:60%;left:5%;top:30%;background:#A08466;--b:40px"></i></div><span class="lbl"><span>Предметная съёмка</span><span class="num">003</span></span></button>
     <button class="it" data-t="photo"><div class="ph r45" style="--bg:#c7c3bb"><i style="width:50%;height:70%;left:25%;top:20%;background:#5E5A54;--b:38px"></i></div><span class="lbl"><span>Портрет эксперта</span><span class="num">004</span></span></button>
@@ -635,18 +693,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <button type="button" data-reel-prev>Назад</button>
       <details>
         <summary>Все ролики</summary>
-        <ul class="reel-menu">
-          <li><button type="button" data-src="assets/video/fashion-reels/04.mp4">Весенняя коллекция</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/05.mp4">Ветровки</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/06.mp4">Старт продаж · Гончарова</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/07.mp4">Стилизация светлых образов</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/08.mp4">Тизер «Вода»</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/09.mp4">Тизер «Воздух»</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/10.mp4">Тизер «Земля»</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/01.mp4">Ролик 1</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/02.mp4">Ролик 2</button></li>
-          <li><button type="button" data-src="assets/video/fashion-reels/03.mp4">Ролик 3</button></li>
-        </ul>
+        <ul class="reel-menu"></ul>
       </details>
       <button type="button" data-reel-next>Далее</button>
     </div>
@@ -654,13 +701,33 @@ h1,h2,h3,h4{text-wrap:balance}
 </template>
 <script>
 (function(){
+  var gallery=document.getElementById('fashion-reels-card');
+  var track=gallery.querySelector('.reel-track');
+  var reelButtons=Array.from(track.querySelectorAll('.reel-thumb'));
+  var galleryPrevious=gallery.querySelector('[data-gallery-prev]');
+  var galleryNext=gallery.querySelector('[data-gallery-next]');
+  function updateGalleryArrows(){
+    galleryPrevious.disabled=track.scrollLeft<=1;
+    galleryNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
+  }
+  function scrollGallery(direction){
+    var stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
+    var index=Math.round(track.scrollLeft/stride)+direction;
+    track.scrollTo(index*stride,0);
+  }
+  galleryPrevious.addEventListener('click',function(){scrollGallery(-1);});
+  galleryNext.addEventListener('click',function(){scrollGallery(1);});
+  track.addEventListener('scroll',updateGalleryArrows,{passive:true});
+  window.addEventListener('resize',updateGalleryArrows);
+  updateGalleryArrows();
   /* filters */
   var btns=[].slice.call(document.querySelectorAll('.tabs button'));
-  var items=[].slice.call(document.querySelectorAll('#gal .it'));
+  var items=document.querySelectorAll('#fashion-reels-card, #gal .it');
   btns.forEach(function(b){b.addEventListener('click',function(){
     btns.forEach(function(x){x.classList.toggle('on',x===b);});
     var f=b.dataset.f;
     items.forEach(function(it){it.hidden=!(f==='all'||it.dataset.t===f);});
+    updateGalleryArrows();
   });});
   var videos=document.querySelectorAll('.aiv video[data-src]');
   function loadVideo(video){video.src=video.dataset.src;}
@@ -684,8 +751,8 @@ h1,h2,h3,h4{text-wrap:balance}
     lc.innerHTML='';
     if(reelsTrigger){reelsTrigger.focus();reelsTrigger=null;}
   }
-  function openReels(trigger){
-    var panel=document.getElementById(trigger.dataset.reels).content.cloneNode(true);
+  function openReels(trigger,start){
+    var panel=document.getElementById('fashion-reels').content.cloneNode(true);
     var player=panel.querySelector('video');
     var heading=panel.querySelector('h2');
     var counter=panel.querySelector('.reel-heading .num');
@@ -693,8 +760,8 @@ h1,h2,h3,h4{text-wrap:balance}
     var next=panel.querySelector('[data-reel-next]');
     var menu=panel.querySelector('details');
     var summary=menu.querySelector('summary');
-    var clips=panel.querySelectorAll('.reel-menu button');
-    var current=0;
+    var list=menu.querySelector('.reel-menu');
+    var current=start;
     function playReel(index){
       clips[current].removeAttribute('aria-current');
       current=index;
@@ -705,28 +772,37 @@ h1,h2,h3,h4{text-wrap:balance}
       previous.disabled=current===0;
       next.disabled=current===clips.length-1;
       player.setAttribute('aria-label',heading.textContent);
-      player.src=clip.dataset.src;
+      player.src=reelButtons[current].dataset.src;
       player.play().catch(function(){});
     }
     previous.addEventListener('click',function(){playReel(current-1);});
     next.addEventListener('click',function(){playReel(current+1);});
-    clips.forEach(function(clip,index){
-      clip.addEventListener('click',function(){
+    var clips=reelButtons.map(function(button,index){
+      var item=document.createElement('li');
+      var choice=document.createElement('button');
+      choice.type='button';
+      choice.textContent=button.querySelector('.reel-title').textContent;
+      choice.addEventListener('click',function(){
         menu.open=false;
         summary.focus();
         if(index!==current)playReel(index);
       });
+      item.appendChild(choice);
+      list.appendChild(item);
+      return choice;
     });
     lc.appendChild(panel);
     lb.classList.add('open');
     reelsTrigger=trigger;
     closeButton.focus();
-    playReel(0);
+    playReel(start);
   }
+  reelButtons.forEach(function(button,index){
+    button.addEventListener('click',function(){openReels(button,index);});
+  });
   document.addEventListener('click',function(e){
     var it=e.target.closest&&e.target.closest('.it');
     if(!it)return;
-    if(it.dataset.reels){openReels(it);return;}
     var m=it.querySelector('img,video');
     if(!m)return;
     var n;
