@@ -193,8 +193,9 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .reel-feedback-actions button,.reel-feedback-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:inherit}
 .reel-feedback-actions button{border:0;border-radius:6px;background:#fff;color:#141416;cursor:pointer}
 .reel-feedback-actions a{text-decoration:underline}
-.reel-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.reel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .reel-heading .num{flex:none;color:#b2b2ba;font-size:12px}
+.reel-quality{flex:none;min-height:44px;padding:6px 8px;border:1px solid #39393d;border-radius:8px;background:var(--card);color:var(--ink);color-scheme:dark;font:inherit;font-size:16px;cursor:pointer}
 .reel-controls{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}
 .reel-controls button,.reel-controls summary{min-height:44px;padding:8px;border:1px solid #39393d;border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .reel-controls summary{display:grid;place-items:center;text-align:center;list-style:none}
@@ -695,7 +696,14 @@ h1,h2,h3,h4{text-wrap:balance}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр"><button id="lb-x">Закрыть <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lb-c"></div></div>
 <template id="fashion-reels">
   <section class="lb-reels">
-    <div class="reel-heading" aria-live="polite"><h2></h2><span class="num"></span></div>
+    <div class="reel-heading">
+      <div aria-live="polite"><h2></h2><span class="num"></span></div>
+      <select class="reel-quality" aria-label="Качество видео">
+        <option value="auto">Авто · 720p</option>
+        <option value="hd">720p HD</option>
+        <option value="compact">540p</option>
+      </select>
+    </div>
     <div class="reel-stage">
       <video controls playsinline preload="metadata" aria-label="Рилсы для магазинов одежды"></video>
       <div class="reel-feedback" hidden>
@@ -763,6 +771,7 @@ h1,h2,h3,h4{text-wrap:balance}
   /* lightbox: opens real photos/videos once they are added */
   var lb=document.getElementById('lb'),lc=document.getElementById('lb-c');
   var closeButton=document.getElementById('lb-x'),reelsTrigger;
+  var reelQuality='auto';
   function close(){
     if(reelsTrigger){
       var player=lc.querySelector('video');
@@ -782,9 +791,9 @@ h1,h2,h3,h4{text-wrap:balance}
     var actions=feedback.querySelector('.reel-feedback-actions');
     var retry=actions.querySelector('button');
     var direct=actions.querySelector('a');
-    var connection=navigator.connection;
-    var compact=window.matchMedia('(max-width:760px), (pointer:coarse)').matches ||
-      (connection && (connection.saveData || ['slow-2g','2g','3g'].includes(connection.effectiveType)));
+    var quality=panel.querySelector('.reel-quality');
+    var automatic=quality.querySelector('[value="auto"]');
+    var automaticCompact=Boolean(navigator.connection&&navigator.connection.saveData);
     var heading=panel.querySelector('h2');
     var counter=panel.querySelector('.reel-heading .num');
     var previous=panel.querySelector('[data-reel-prev]');
@@ -794,6 +803,9 @@ h1,h2,h3,h4{text-wrap:balance}
     var list=menu.querySelector('.reel-menu');
     var current=start;
     var retryLoad=false;
+    var fallbackTimer=0;
+    var resumePosition=0;
+    quality.value=reelQuality;
     function showFeedback(text,action){
       message.textContent=text;
       actions.hidden=!action;
@@ -805,25 +817,84 @@ h1,h2,h3,h4{text-wrap:balance}
       var source=player.src;
       player.play().catch(function(error){
         if(error.name==='NotAllowedError' && player.isConnected && player.src===source && player.paused){
+          stopFallbackTimer();
           showFeedback('Нажмите, чтобы запустить видео.','play');
         }
       });
+      watchBuffer();
     }
-    function loadReel(){
+    function loadReel(resume){
+      stopFallbackTimer();
       showFeedback('Загрузка видео…');
       player.load();
-      tryPlay();
+      if(resume)tryPlay();
     }
+    function setQuality(position,resume){
+      automatic.textContent=automaticCompact?'Авто · 540p':'Авто · 720p';
+      var compact=quality.value==='compact'||(quality.value==='auto'&&automaticCompact);
+      var source=reelButtons[current].dataset.src;
+      if(compact)source=source.replace(/[^/]+$/,'mobile/$&');
+      if(source===player.getAttribute('src'))return;
+      resumePosition=position;
+      player.src=source;
+      direct.href=player.src;
+      loadReel(resume);
+    }
+    function stopFallbackTimer(){
+      clearTimeout(fallbackTimer);
+      fallbackTimer=0;
+    }
+    function fallBack(){
+      if(quality.value!=='auto'||automaticCompact)return false;
+      automaticCompact=true;
+      setQuality(resumePosition||player.currentTime,true);
+      return true;
+    }
+    function watchBuffer(){
+      if(quality.value!=='auto'||automaticCompact||fallbackTimer)return;
+      var position=resumePosition||player.currentTime;
+      fallbackTimer=setTimeout(function(){
+        fallbackTimer=0;
+        if(!player.isConnected||player.paused||player.ended)return;
+        if(player.currentTime-position<2.5*player.playbackRate)fallBack();
+        else if(player.readyState<3)watchBuffer();
+      },4000);
+    }
+    quality.addEventListener('change',function(){
+      reelQuality=quality.value;
+      stopFallbackTimer();
+      setQuality(resumePosition||player.currentTime,!player.paused);
+      if(!player.paused)watchBuffer();
+    });
+    player.addEventListener('loadedmetadata',function(){
+      if(!resumePosition)return;
+      player.currentTime=Math.min(resumePosition,player.duration);
+      resumePosition=0;
+    });
+    player.addEventListener('loadeddata',function(){
+      if(player.paused&&actions.hidden)feedback.hidden=true;
+    });
     player.addEventListener('playing',function(){feedback.hidden=true;});
+    player.addEventListener('pause',function(){
+      if(player.paused)stopFallbackTimer();
+    });
+    player.addEventListener('seeking',stopFallbackTimer);
     player.addEventListener('waiting',function(){
-      if(!player.paused)showFeedback('Загрузка видео…');
+      if(player.paused)return;
+      showFeedback('Загрузка видео…');
+      watchBuffer();
     });
     player.addEventListener('stalled',function(){
       if(!player.paused && player.readyState<3)showFeedback('Видео загружается дольше обычного.','reload');
     });
-    player.addEventListener('error',function(){showFeedback('Не удалось загрузить видео.','reload');});
+    player.addEventListener('error',function(){
+      if(!fallBack())showFeedback('Не удалось загрузить видео.','reload');
+    });
     retry.addEventListener('click',function(){
-      if(retryLoad)loadReel();else tryPlay();
+      if(retryLoad){
+        resumePosition=resumePosition||player.currentTime;
+        loadReel(true);
+      }else tryPlay();
     });
     function playReel(index){
       clips[current].removeAttribute('aria-current');
@@ -835,12 +906,8 @@ h1,h2,h3,h4{text-wrap:balance}
       previous.disabled=current===0;
       next.disabled=current===clips.length-1;
       player.setAttribute('aria-label',heading.textContent);
-      var button=reelButtons[current];
-      var source=button.dataset.src;
-      player.poster=button.querySelector('img').src;
-      player.src=compact?source.replace(/[^/]+$/,'mobile/$&'):source;
-      direct.href=player.src;
-      loadReel();
+      player.poster=reelButtons[current].querySelector('img').src;
+      setQuality(0,true);
     }
     previous.addEventListener('click',function(){playReel(current-1);});
     next.addEventListener('click',function(){playReel(current+1);});
