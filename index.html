@@ -144,6 +144,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .reels-gallery[hidden]{display:none}
 .reels-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .reels-gallery-heading h3{font-size:clamp(20px,3vw,30px);line-height:1.1}
+.reels-gallery-heading p{margin-top:6px;color:var(--mute);font-size:13px}
 .reels-gallery-arrows{display:flex;flex:none;gap:8px}
 .reels-gallery-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #39393d;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
 .reels-gallery-arrows button:disabled{opacity:.4;cursor:default}
@@ -183,6 +184,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .lb img,.lb video{max-width:100%;max-height:100%;object-fit:contain}
 .lb>button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:14px;cursor:pointer;font-family:var(--body)}
 .lb-reels{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;width:min(420px,calc(100vw - 32px));height:min(760px,calc(100vh - 96px));height:min(760px,calc(100dvh - 96px));color:var(--ink)}
+.lb-reels-wide{width:min(900px,calc(100vw - 32px));height:auto;grid-template-rows:auto auto auto}
+.lb-reels-wide .reel-stage{aspect-ratio:16/9;max-height:calc(100vh - 216px);max-height:calc(100dvh - 216px)}
 .lb-reels h2{font-size:clamp(18px,4vw,24px);line-height:1.15}
 .reel-stage{position:relative;min-height:0}
 .lb-reels video{display:block;width:100%;height:100%;background:#000;border-radius:12px}
@@ -587,12 +590,57 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
     </ul>
   </section>
+  <section class="reels-gallery" id="travel-reels-card" data-t="video" aria-labelledby="travel-reels-title">
+    <div class="reels-gallery-heading">
+      <div>
+        <h3 id="travel-reels-title">Тревел-проекты</h3>
+        <p>Монголия · Корея · Бурятия · Китай</p>
+      </div>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="travel-reel-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="travel-reel-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="travel-reel-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/03.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/03.webp" alt="" width="704" height="396" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Пустыня Гоби · Монголия</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/02.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Гоби · вертикальное видео</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/01.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Дворец Кёнбоккун · Сеул</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/08.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/08.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Lotte World Tower · Сеул</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/05.mp4" data-hd="720p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/05.webp" alt="" width="704" height="396" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Мини-влог · Сеул</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/06.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/06.webp" alt="" width="704" height="396" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Аргада · Бурятия</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/07.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/07.webp" alt="" width="704" height="396" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Зимний Байкал</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/travel-reels/04.mp4" data-hd="1080p" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/travel-reels/04.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Далянь · прогулка на катере</span>
+      </button></li>
+    </ul>
+  </section>
   <div class="gal" id="gal">
     <button class="it" data-t="photo"><div class="ph r45" style="--bg:#1b130d"><i style="width:55%;height:60%;left:20%;top:15%;background:#D99A5B;--b:40px"></i></div><span class="lbl"><span>Бренд-портрет</span><span class="num">001</span></span></button>
     <button class="it" data-t="photo"><div class="ph r32" style="--bg:#d6cfc4"><i style="width:70%;height:60%;left:5%;top:30%;background:#A08466;--b:40px"></i></div><span class="lbl"><span>Предметная съёмка</span><span class="num">003</span></span></button>
     <button class="it" data-t="photo"><div class="ph r45" style="--bg:#c7c3bb"><i style="width:50%;height:70%;left:25%;top:20%;background:#5E5A54;--b:38px"></i></div><span class="lbl"><span>Портрет эксперта</span><span class="num">004</span></span></button>
     <button class="it" data-t="photo"><div class="ph r11" style="--bg:#20160f"><i style="width:80%;height:24%;left:10%;top:50%;background:#E3B07A;--b:30px"></i></div><span class="lbl"><span>Интерьер · Свет</span><span class="num">005</span></span></button>
-    <button class="it" data-t="video"><div class="ph r916" style="--bg:#d9c59c"><i style="width:120%;height:40%;left:-10%;top:60%;background:#8E6C33;--b:44px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Видео · Степь</span><span class="num">006</span></span></button>
     <button class="it" data-t="photo"><div class="ph r45" style="--bg:#bfcfd2"><i style="width:90%;height:50%;left:5%;top:45%;background:#3E7E88;--b:40px"></i></div><span class="lbl"><span>Lifestyle</span><span class="num">007</span></span></button>
     <button class="it" data-t="video"><div class="ph r916" style="--bg:#0e0f11"><i style="width:80%;height:12%;left:10%;top:44%;background:#E6EBEF;--b:16px"></i><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span>Reels · Детейлинг</span><span class="num">008</span></span></button>
     <button class="it" data-t="photo"><div class="ph r32" style="--bg:#efe7da"><i style="width:40%;height:50%;left:50%;top:20%;background:#C77F46;--b:34px"></i></div><span class="lbl"><span>Еда и напитки</span><span class="num">009</span></span></button>
@@ -694,7 +742,7 @@ h1,h2,h3,h4{text-wrap:balance}
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр"><button id="lb-x">Закрыть <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lb-c"></div></div>
-<template id="fashion-reels">
+<template id="reel-player">
   <section class="lb-reels">
     <div class="reel-heading">
       <div aria-live="polite"><h2></h2><span class="num"></span></div>
@@ -705,7 +753,7 @@ h1,h2,h3,h4{text-wrap:balance}
       </select>
     </div>
     <div class="reel-stage">
-      <video controls playsinline preload="metadata" aria-label="Рилсы для магазинов одежды"></video>
+      <video controls playsinline preload="metadata"></video>
       <div class="reel-feedback" hidden>
         <p role="status"></p>
         <div class="reel-feedback-actions" hidden>
@@ -726,28 +774,37 @@ h1,h2,h3,h4{text-wrap:balance}
 </template>
 <script>
 (function(){
-  var gallery=document.getElementById('fashion-reels-card');
-  var track=gallery.querySelector('.reel-track');
-  var reelButtons=Array.from(track.querySelectorAll('.reel-thumb'));
-  var galleryPrevious=gallery.querySelector('[data-gallery-prev]');
-  var galleryNext=gallery.querySelector('[data-gallery-next]');
+  function setupGallery(gallery){
+    var track=gallery.querySelector('.reel-track');
+    var reelButtons=Array.from(track.querySelectorAll('.reel-thumb'));
+    var galleryPrevious=gallery.querySelector('[data-gallery-prev]');
+    var galleryNext=gallery.querySelector('[data-gallery-next]');
+    function updateGalleryArrows(){
+      galleryPrevious.disabled=track.scrollLeft<=1;
+      galleryNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
+    }
+    function scrollGallery(direction){
+      var stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
+      var index=Math.round(track.scrollLeft/stride)+direction;
+      track.scrollTo(index*stride,0);
+    }
+    galleryPrevious.addEventListener('click',function(){scrollGallery(-1);});
+    galleryNext.addEventListener('click',function(){scrollGallery(1);});
+    track.addEventListener('scroll',updateGalleryArrows,{passive:true});
+    reelButtons.forEach(function(button,index){
+      button.addEventListener('click',function(){openReels(reelButtons,button,index);});
+    });
+    return updateGalleryArrows;
+  }
+  var refreshGalleries=Array.from(document.querySelectorAll('.reels-gallery'),setupGallery);
   function updateGalleryArrows(){
-    galleryPrevious.disabled=track.scrollLeft<=1;
-    galleryNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
+    refreshGalleries.forEach(function(refresh){refresh();});
   }
-  function scrollGallery(direction){
-    var stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
-    var index=Math.round(track.scrollLeft/stride)+direction;
-    track.scrollTo(index*stride,0);
-  }
-  galleryPrevious.addEventListener('click',function(){scrollGallery(-1);});
-  galleryNext.addEventListener('click',function(){scrollGallery(1);});
-  track.addEventListener('scroll',updateGalleryArrows,{passive:true});
   window.addEventListener('resize',updateGalleryArrows);
   updateGalleryArrows();
   /* filters */
   var btns=[].slice.call(document.querySelectorAll('.tabs button'));
-  var items=document.querySelectorAll('#fashion-reels-card, #gal .it');
+  var items=document.querySelectorAll('.reels-gallery, #gal .it');
   btns.forEach(function(b){b.addEventListener('click',function(){
     btns.forEach(function(x){x.classList.toggle('on',x===b);});
     var f=b.dataset.f;
@@ -783,8 +840,9 @@ h1,h2,h3,h4{text-wrap:balance}
     lc.innerHTML='';
     if(reelsTrigger){reelsTrigger.focus();reelsTrigger=null;}
   }
-  function openReels(trigger,start){
-    var panel=document.getElementById('fashion-reels').content.cloneNode(true);
+  function openReels(reelButtons,trigger,start){
+    var panel=document.getElementById('reel-player').content.cloneNode(true);
+    var layout=panel.querySelector('.lb-reels');
     var player=panel.querySelector('video');
     var feedback=panel.querySelector('.reel-feedback');
     var message=feedback.querySelector('[role="status"]');
@@ -793,6 +851,7 @@ h1,h2,h3,h4{text-wrap:balance}
     var direct=actions.querySelector('a');
     var quality=panel.querySelector('.reel-quality');
     var automatic=quality.querySelector('[value="auto"]');
+    var hd=quality.querySelector('[value="hd"]');
     var automaticCompact=Boolean(navigator.connection&&navigator.connection.saveData);
     var heading=panel.querySelector('h2');
     var counter=panel.querySelector('.reel-heading .num');
@@ -830,9 +889,12 @@ h1,h2,h3,h4{text-wrap:balance}
       if(resume)tryPlay();
     }
     function setQuality(position,resume){
-      automatic.textContent=automaticCompact?'Авто · 540p':'Авто · 720p';
+      var button=reelButtons[current];
+      var hdLabel=button.dataset.hd||'720p';
+      automatic.textContent='Авто · '+(automaticCompact?'540p':hdLabel);
+      hd.textContent=hdLabel+' HD';
       var compact=quality.value==='compact'||(quality.value==='auto'&&automaticCompact);
-      var source=reelButtons[current].dataset.src;
+      var source=button.dataset.src;
       if(compact)source=source.replace(/[^/]+$/,'mobile/$&');
       if(source===player.getAttribute('src'))return;
       resumePosition=position;
@@ -906,7 +968,9 @@ h1,h2,h3,h4{text-wrap:balance}
       previous.disabled=current===0;
       next.disabled=current===clips.length-1;
       player.setAttribute('aria-label',heading.textContent);
-      player.poster=reelButtons[current].querySelector('img').src;
+      var poster=reelButtons[current].querySelector('img');
+      layout.classList.toggle('lb-reels-wide',Number(poster.getAttribute('width'))>Number(poster.getAttribute('height')));
+      player.poster=poster.src;
       setQuality(0,true);
     }
     previous.addEventListener('click',function(){playReel(current-1);});
@@ -931,9 +995,6 @@ h1,h2,h3,h4{text-wrap:balance}
     closeButton.focus();
     playReel(start);
   }
-  reelButtons.forEach(function(button,index){
-    button.addEventListener('click',function(){openReels(button,index);});
-  });
   document.addEventListener('click',function(e){
     var it=e.target.closest&&e.target.closest('.it');
     if(!it)return;
