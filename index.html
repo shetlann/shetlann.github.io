@@ -145,6 +145,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .reels-gallery-heading h3{font-size:clamp(20px,3vw,30px);line-height:1.1}
 .reels-gallery-heading p{margin-top:6px;color:var(--mute);font-size:13px}
 .reels-gallery-arrows{display:flex;flex:none;gap:8px}
+.reels-gallery-arrows[hidden]{display:none}
 .reels-gallery-arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #39393d;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
 .reels-gallery-arrows button:disabled{opacity:.4;cursor:default}
 .reel-track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,49vw,214px);gap:12px;overflow-x:auto;padding:3px 0 10px;list-style:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#3c3c40 transparent}
@@ -206,6 +207,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .reel-heading .num{flex:none;color:#b2b2ba;font-size:12px}
 .reel-quality{flex:none;min-height:44px;padding:6px 8px;border:1px solid #39393d;border-radius:8px;background:var(--card);color:var(--ink);color-scheme:dark;font:inherit;font-size:16px;cursor:pointer}
 .reel-controls{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}
+.reel-controls[hidden]{display:none}
 .reel-controls button,.reel-controls summary{min-height:44px;padding:8px;border:1px solid #39393d;border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .reel-controls summary{display:grid;place-items:center;text-align:center;list-style:none}
 .reel-controls summary::-webkit-details-marker{display:none}
@@ -537,13 +539,13 @@ h1,h2,h3,h4{text-wrap:balance}
 
   <!-- SHOOTS -->
   <section class="sh" id="shoots">
-    <h2>Фото и видео<sup class="num">(12)</sup></h2>
+    <h2>Фото и видео<sup class="num">(17)</sup></h2>
     <p class="mute">Фотосессии и видеосъёмки, которые я снимала сама на профессиональную камеру: бренды, эксперты, предметка, Reels.</p>
   </section>
   <div class="tabs" role="tablist" aria-label="Фильтр съёмок">
-    <button class="on" data-f="all" id="f-all">Все<sup class="num">12</sup></button>
+    <button class="on" data-f="all" id="f-all">Все<sup class="num">17</sup></button>
     <button data-f="photo" id="f-photo">Фотосессии<sup class="num">10</sup></button>
-    <button data-f="video" id="f-video">Видео<sup class="num">2</sup></button>
+    <button data-f="video" id="f-video">Видео<sup class="num">7</sup></button>
   </div>
   <section class="reels-gallery" id="photo-cases" data-t="photo" aria-labelledby="photo-cases-title">
     <div class="reels-gallery-heading">
@@ -756,6 +758,53 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
     </ul>
   </section>
+  <section class="reels-gallery" id="reels-ads" data-t="video" aria-labelledby="reels-ads-title">
+    <div class="reels-gallery-heading">
+      <h3 id="reels-ads-title">Рекламные рилсы</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="reels-ads-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="reels-ads-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="reels-ads-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Детейлинг · Suzuki Jimny</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/02.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Китайский Новый год</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/03.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/03.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Ролик для «Жассо Тур»</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/04.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/04.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Рекламный ролик с ведущей</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/05.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/05.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Стрельба из лука</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/06.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/06.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Детейлинг · автомобиль</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/07.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/07.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Съёмка в супермаркете</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/08.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/08.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Съёмка в домашнем интерьере</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-ads/09.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-ads/09.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">История команды</span>
+      </button></li>
+    </ul>
+  </section>
   <section class="reels-gallery" id="photo-zam" data-t="photo" aria-labelledby="photo-zam-title">
     <div class="reels-gallery-heading">
       <h3 id="photo-zam-title">Съёмка для магазина Zam</h3>
@@ -785,6 +834,29 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
     </ul>
   </section>
+  <section class="reels-gallery" id="reels-reportage" data-t="video" aria-labelledby="reels-reportage-title">
+    <div class="reels-gallery-heading">
+      <h3 id="reels-reportage-title">Репортаж</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="reels-reportage-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="reels-reportage-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="reels-reportage-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-reportage/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-reportage/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Праздник на открытом воздухе</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-reportage/02.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-reportage/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Выступление на сцене</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-reportage/03.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-reportage/03.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Гости мероприятия</span>
+      </button></li>
+    </ul>
+  </section>
   <section class="reels-gallery" id="photo-ss-er" data-t="photo" aria-labelledby="photo-ss-er-title">
     <div class="reels-gallery-heading">
       <h3 id="photo-ss-er-title">Съёмка для ss.er</h3>
@@ -808,6 +880,29 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
       <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/ss-er/05.jpg" aria-label="Съёмка для ss.er, фото 5 из 5" aria-haspopup="dialog" aria-controls="lb">
         <span class="ph r45"><img src="assets/img/photo-cases/ss-er/05.webp?v=2" alt="" width="400" height="500" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="reels-wedding" data-t="video" aria-labelledby="reels-wedding-title">
+    <div class="reels-gallery-heading">
+      <h3 id="reels-wedding-title">Свадьба</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="reels-wedding-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="reels-wedding-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="reels-wedding-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-wedding/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-wedding/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Свадебный день</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-wedding/02.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-wedding/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Свадебный вечер</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-wedding/03.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-wedding/03.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Утро невесты</span>
       </button></li>
     </ul>
   </section>
@@ -837,6 +932,25 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
       <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb-corsets/06.jpg" aria-label="Корсеты для Wildberries, фото 6 из 6" aria-haspopup="dialog" aria-controls="lb">
         <span class="ph r11"><img src="assets/img/photo-cases/wb-corsets/06.webp?v=2" alt="" width="400" height="500" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="reels-media" data-t="video" aria-labelledby="reels-media-title">
+    <div class="reels-gallery-heading">
+      <h3 id="reels-media-title">СМИ</h3>
+      <div class="reels-gallery-arrows">
+        <button type="button" data-gallery-prev aria-controls="reels-media-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="reels-media-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="reels-media-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-media/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-media/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Исторический сюжет · 1</span>
+      </button></li>
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-media/02.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-media/02.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Исторический сюжет · 2</span>
       </button></li>
     </ul>
   </section>
@@ -875,6 +989,21 @@ h1,h2,h3,h4{text-wrap:balance}
       </button></li>
       <li><button class="reel-thumb" type="button" data-src="assets/img/photo-cases/wb/09.jpg" aria-label="Съёмка для Wildberries, фото 9 из 9" aria-haspopup="dialog" aria-controls="lb">
         <span class="ph r11"><img src="assets/img/photo-cases/wb/09.webp?v=2" alt="" width="400" height="400" loading="lazy"></span>
+      </button></li>
+    </ul>
+  </section>
+  <section class="reels-gallery" id="reels-food" data-t="video" aria-labelledby="reels-food-title">
+    <div class="reels-gallery-heading">
+      <h3 id="reels-food-title">Фуд-съёмка</h3>
+      <div class="reels-gallery-arrows" hidden>
+        <button type="button" data-gallery-prev aria-controls="reels-food-track" aria-label="Прокрутить галерею назад" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-gallery-next aria-controls="reels-food-track" aria-label="Прокрутить галерею вперёд"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reel-track" id="reels-food-track">
+      <li><button class="reel-thumb" type="button" data-src="assets/video/case-food/01.mp4" aria-haspopup="dialog" aria-controls="lb">
+        <span class="ph r916"><img src="assets/video/case-food/01.webp" alt="" width="396" height="704" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+        <span class="reel-title">Приготовление блюда</span>
       </button></li>
     </ul>
   </section>
@@ -1104,6 +1233,7 @@ h1,h2,h3,h4{text-wrap:balance}
       galleryNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
     }
     function scrollGallery(direction){
+      if(cards.length<2)return;
       var stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
       var index=Math.round(track.scrollLeft/stride)+direction;
       track.scrollTo(index*stride,0);
@@ -1244,6 +1374,10 @@ h1,h2,h3,h4{text-wrap:balance}
     var automaticCompact=Boolean(navigator.connection&&navigator.connection.saveData);
     var heading=panel.querySelector('h2');
     var counter=panel.querySelector('.reel-heading .num');
+    if(reelButtons.length===1){
+      counter.hidden=true;
+      panel.querySelector('.reel-controls').hidden=true;
+    }
     var previous=panel.querySelector('[data-reel-prev]');
     var next=panel.querySelector('[data-reel-next]');
     var menu=panel.querySelector('details');
