@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Света Шарастепанова — портфолио</title>
-<link rel="preload" as="image" href="assets/img/03.jpg" fetchpriority="high">
 <style>
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/manrope-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/manrope-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -406,7 +405,7 @@ body{background:radial-gradient(70% 28% at 50% 0%,rgba(229,57,47,.07),transparen
 .aiv{grid-template-columns:repeat(2,1fr)}
 .r169{aspect-ratio:16/9}
 .ph.vert{background:#050505}
-.ph.vert video{object-fit:contain}
+.ph.vert > img{object-fit:contain}
 .aiv .play{opacity:.85;pointer-events:none}
 @media (max-width:900px){.aiv{grid-template-columns:1fr}}
 
@@ -439,7 +438,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <p>Веду соцсети бизнеса полным циклом: стратегия, смыслы, съёмка на профессиональную камеру, монтаж и аналитика. Заказчик получает дорогой визуал без отдельного бюджета на фотографа и мобилографа, а соцсети работают на запись и выручку.</p>
       <a href="#works" class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg> Смотреть кейсы</a>
     </div>
-    <figure class="portrait"><img src="assets/img/02.jpg" alt="Света Шарастепанова, портрет"><figcaption class="small mute"><span>Света Шарастепанова</span><span>Дананг, Вьетнам</span></figcaption></figure>
+    <figure class="portrait"><picture><source type="image/webp" srcset="assets/img/previews/portrait-480.webp 480w, assets/img/previews/portrait-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 32px), 42vw"><img src="assets/img/02.jpg" width="1100" height="1650" fetchpriority="high" alt="Света Шарастепанова, портрет"></picture><figcaption class="small mute"><span>Света Шарастепанова</span><span>Дананг, Вьетнам</span></figcaption></figure>
   </section>
 
   <section class="figs" aria-label="Цифры">
@@ -468,7 +467,7 @@ h1,h2,h3,h4{text-wrap:balance}
       <h3>Жассо Тур</h3>
       <span class="niche">Туроператор · Улан-Удэ — Санья (Хайнань)</span>
     </div>
-    <div class="ph pic"><img src="assets/img/03.jpg" fetchpriority="high" alt="Багажная бирка с логотипом «Жассо Тур» на пляжной сумке, Хайнань"><span class="tag">Хайнань</span><span class="cap">Чартер Улан-Удэ — Санья</span>
+    <div class="ph pic"><img src="assets/img/03.jpg" loading="lazy" alt="Багажная бирка с логотипом «Жассо Тур» на пляжной сумке, Хайнань"><span class="tag">Хайнань</span><span class="cap">Чартер Улан-Удэ — Санья</span>
     </div>
     <div class="spec">
       <span class="k">Проект</span>
@@ -1107,10 +1106,10 @@ h1,h2,h3,h4{text-wrap:balance}
 
     <div class="sub"><h3>AI-рекламные ролики</h3><span>Ролики со сценарием, AI-героями, озвучкой и монтажом</span></div>
     <div class="aiv">
-      <button class="it" data-src="assets/video/v1.mp4"><div class="ph r169"><video data-src="assets/video/mobile/v1.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Чингисхан и беркутчи: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Историческая притча</span><span class="num">V1</span></span></button>
-      <button class="it" data-src="assets/video/v2.mp4"><div class="ph r169"><video data-src="assets/video/mobile/v2.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка и внук в степи: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Сторителлинг с героем</span><span class="num">V2</span></span></button>
-      <button class="it" data-src="assets/video/v3.mp4"><div class="ph r169"><video data-src="assets/video/mobile/v3.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка-пилот: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Вирусный сюжет</span><span class="num">V3</span></span></button>
-      <button class="it" data-src="assets/video/v4.mp4"><div class="ph r169 vert"><video data-src="assets/video/mobile/v4.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Бабушка в бурятском костюме в Париже: AI-ролик"></video><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Влог-формат</span><span class="num">V4</span></span></button>
+      <button class="it" data-src="assets/video/v1.mp4"><div class="ph r169"><img src="assets/img/previews/ai-v1.webp" width="768" height="432" loading="lazy" alt="Чингисхан и беркутчи: AI-ролик"><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Историческая притча</span><span class="num">V1</span></span></button>
+      <button class="it" data-src="assets/video/v2.mp4"><div class="ph r169"><img src="assets/img/previews/ai-v2.webp" width="768" height="432" loading="lazy" alt="Бабушка и внук в степи: AI-ролик"><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Сторителлинг с героем</span><span class="num">V2</span></span></button>
+      <button class="it" data-src="assets/video/v3.mp4"><div class="ph r169"><img src="assets/img/previews/ai-v3.webp" width="768" height="432" loading="lazy" alt="Бабушка-пилот: AI-ролик"><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Вирусный сюжет</span><span class="num">V3</span></span></button>
+      <button class="it" data-src="assets/video/v4.mp4"><div class="ph r169 vert"><img src="assets/img/previews/ai-v4.webp" width="360" height="640" loading="lazy" alt="Бабушка в бурятском костюме в Париже: AI-ролик"><span class="play"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div><span class="lbl"><span data-reel-title>Влог-формат</span><span class="num">V4</span></span></button>
     </div>
 
     <div class="offer">
@@ -1265,20 +1264,6 @@ h1,h2,h3,h4{text-wrap:balance}
     updateGalleryArrows();
   });});
   var aiReels=Array.from(document.querySelectorAll('.aiv .it[data-src]'));
-  var videos=document.querySelectorAll('.aiv video[data-src]');
-  function loadVideo(video){video.src=video.dataset.src;}
-  if('IntersectionObserver' in window){
-    var videoObserver=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(!entry.isIntersecting)return;
-        loadVideo(entry.target);
-        videoObserver.unobserve(entry.target);
-      });
-    },{rootMargin:'300px 0px'});
-    videos.forEach(function(video){videoObserver.observe(video);});
-  }else{
-    videos.forEach(loadVideo);
-  }
   /* lightbox: opens real photos/videos once they are added */
   var lb=document.getElementById('lb'),lc=document.getElementById('lb-c');
   var closeButton=document.getElementById('lb-x'),galleryTrigger,cancelPhotoLoad;
@@ -1490,15 +1475,10 @@ h1,h2,h3,h4{text-wrap:balance}
       setQuality(resumePosition||player.currentTime,true);
       return true;
     }
-    function needsFastStart(){
-      return !connection||typeof connection.downlink!=='number'||connection.rtt>=350;
-    }
     function chooseAutoQuality(){
-      if(connection&&connection.saveData)return 0;
-      if(!measuredSpeed&&needsFastStart())return 0;
-      var speed=measuredSpeed||(connection&&connection.downlink);
+      if(!measuredSpeed||(connection&&connection.saveData))return 0;
       for(var index=profiles.length-1;index>0;index--){
-        if(speed>=profiles[index].rate*1.5)return index;
+        if(measuredSpeed>=profiles[index].rate*1.5)return index;
       }
       return 0;
     }
@@ -1517,8 +1497,9 @@ h1,h2,h3,h4{text-wrap:balance}
       speedProbe=null;
     }
     function measureSpeed(){
-      if(probeAttempted||measuredSpeed||!needsFastStart()||!window.AbortController)return;
-      if(quality.value!=='auto'||!canUpgrade()||player.duration-player.currentTime<7)return;
+      if(probeAttempted||measuredSpeed||!window.AbortController)return;
+      if(quality.value!=='auto'||!canUpgrade()||player.paused)return;
+      if(player.currentTime<0.75||player.duration-player.currentTime<4||secondsBuffered()<1.5)return;
       probeAttempted=true;
       var probe=new AbortController();
       speedProbe=probe;
@@ -1562,7 +1543,7 @@ h1,h2,h3,h4{text-wrap:balance}
           var measured=profiles[autoLevel].rate*(progress+ahead-buffered)/4;
           var nextProfile=profiles[autoLevel+1];
           var sameOrigin=new URL(nextProfile.src,document.baseURI).origin===new URL(player.src).origin;
-          if(ahead>=6&&measured>=nextProfile.rate*1.5&&(sameOrigin||!needsFastStart())){
+          if(ahead>=6&&measured>=nextProfile.rate*1.5&&sameOrigin){
             autoLevel++;
             setQuality(player.currentTime,true);
             return;
@@ -1589,7 +1570,8 @@ h1,h2,h3,h4{text-wrap:balance}
     player.addEventListener('loadeddata',function(){
       if(player.paused&&actions.hidden)feedback.hidden=true;
     });
-    player.addEventListener('playing',function(){feedback.hidden=true;measureSpeed();});
+    player.addEventListener('playing',function(){feedback.hidden=true;});
+    player.addEventListener('timeupdate',measureSpeed);
     player.addEventListener('pause',function(){
       if(player.paused){stopFallbackTimer();stopSpeedProbe();}
     });
@@ -1624,9 +1606,8 @@ h1,h2,h3,h4{text-wrap:balance}
       player.setAttribute('aria-label',heading.textContent);
       var card=reelButtons[current];
       var poster=card.querySelector('img');
-      var wide=poster?Number(poster.getAttribute('width'))>Number(poster.getAttribute('height')):!!card.querySelector('.ph:not(.vert) video');
-      layout.classList.toggle('lb-reels-wide',wide);
-      if(poster)player.poster=poster.src;
+      layout.classList.toggle('lb-reels-wide',Number(poster.getAttribute('width'))>Number(poster.getAttribute('height')));
+      player.poster=poster.currentSrc||poster.src;
       profiles=reelSources(reelButtons[current]);
       var origin=new URL(profiles[profiles.length-1].src,document.baseURI).origin;
       if(origin!==probeOrigin)measuredSpeed=0;
