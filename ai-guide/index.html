@@ -45,6 +45,14 @@ textarea{
  transition:border-color .2s var(--ease),box-shadow .2s var(--ease)
 }
 textarea::placeholder{color:#95959b}textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff706713}
+.extra{margin:0 0 24px;border-top:none;border-bottom:1px solid var(--line)}
+.extra summary{min-height:48px;padding:9px 0 14px;font-size:15px;color:#d6d6db}
+.extra summary span{color:var(--muted);font-size:12px;font-weight:400;margin-left:5px}
+.extra .optional-fields{display:grid;gap:18px;padding:4px 0 24px}
+.extra .field-label{font-size:14px;margin-bottom:8px;font-weight:600}
+.extra textarea{min-height:64px;padding:12px 14px;font-size:16px;border-radius:14px}
+.extra textarea[rows="1"]{min-height:51px}
+@media(max-width:400px){.extra summary{font-size:14px}.extra summary span{font-size:11px}}
 .hint{font-size:14px;color:var(--muted);margin:13px 0 25px;line-height:1.5}
 .button{
  display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:56px;
@@ -115,20 +123,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
 <label class="field-label" for="task">Что хотите поручить ИИ?</label>
 <textarea id="task" rows="2" maxlength="1000" placeholder="Например, собирать отчёты по пятницам" aria-describedby="hint"></textarea>
 <p class="hint" id="hint">Не знаете? Оставьте поле пустым. ИИ поможет выбрать задачу.</p>
+<details class="extra" id="extra"><summary><div>Добавить детали <span>необязательно</span></div></summary><div class="optional-fields"><div><label class="field-label" for="current">Сейчас я делаю так</label><textarea id="current" rows="2" maxlength="1000" placeholder="Например, ищу идею, пишу текст и делаю картинку"></textarea></div><div><label class="field-label" for="time">Затрачиваю времени</label><textarea id="time" rows="1" maxlength="500" placeholder="Например, 2 часа"></textarea></div><div><label class="field-label" for="outcome">Ожидаемый результат</label><textarea id="outcome" rows="1" maxlength="500" placeholder="Например, готовый пост"></textarea></div></div></details>
 <button class="button" id="copy" type="button">Скопировать готовый запрос</button>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 <p class="next">Вставьте запрос в <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> или в любую нейросеть, которой пользуетесь.</p>
 <ol class="steps" aria-label="Что дальше"><li><b>01</b>Отправьте запрос в чат</li><li><b>02</b>Отвечайте на вопросы</li><li><b>03</b>Проверьте результат</li></ol>
 <p class="privacy">Не вводите пароли или конфиденциальные данные.</p>
-<details class="preview" id="prompt"><summary>Посмотреть текст запроса</summary><pre id="promptText">Ты мой помощник по работе с ИИ. Я пока не знаю, какую задачу поручить нейросети. Сначала спроси, чем я занимаюсь и что регулярно делаю вручную. На основе моих ответов предложи 2–3 конкретные задачи, которые можно попробовать выполнить с ИИ, и помоги выбрать одну.
+<details class="preview" id="prompt"><summary>Посмотреть текст запроса</summary><pre id="promptText">Ты мой наставник по работе с ИИ. Я пока не знаю, какую задачу поручить ИИ. Сначала спроси, чем я занимаюсь и что регулярно делаю вручную. Помоги выбрать одну конкретную задачу.
 
-Работай со мной по одному шагу. Задавай один вопрос за раз и жди моего ответа.
+Помоги мне решить её вместе с тобой, а не просто дай общие советы.
 
-1. Помоги уточнить задачу: что я делаю сейчас, какие данные у меня есть и какой результат нужен.
-2. Предложи самый простой способ выполнить её с ИИ. Объясняй простыми словами. Если чего-то не можешь сделать сам, скажи об этом и предложи доступный вариант.
-3. Проведи меня через тест на небольшом примере. Не выдумывай факты, не проси лишних доступов и конфиденциальных данных.
-4. Вместе со мной проверь результат по исходным данным. Исправь ошибки.
-5. После удачного теста составь короткую инструкцию, которую я смогу использовать снова.
+1. Выясни, как я выполняю задачу сейчас, какие данные использую и какой результат мне нужен. Задавай по одному вопросу и жди ответа. Не задавай повторно вопросы, на которые я уже ответил.
+2. Определи, какую часть задачи я могу поручить ИИ, а какую лучше оставить человеку. Если нужны дополнительные навыки, инструменты или доступы, объясни это простыми словами. Не обещай выполнить действия, к которым у тебя нет доступа.
+3. Предложи самый простой способ и проведи меня по шагам. Начнём с небольшого тестового примера. Не выдумывай недостающие данные.
+4. Помоги проверить результат по моим критериям и исходным материалам. Если есть ошибки, исправим их вместе.
+5. Когда мы получим подходящий результат, составь готовую инструкцию для повторного использования: какие данные нужно предоставить, что сделать, в каком формате вернуть результат и как его проверить.
 
 Начни с первого вопроса.</pre></details>
 <noscript><p class="hint">Автоматическое копирование требует JavaScript. Раскройте текст запроса и скопируйте вручную.</p></noscript>
@@ -151,9 +160,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const common="Работай со мной по одному шагу. Задавай один вопрос за раз и жди моего ответа.\n\n1. Помоги уточнить задачу: что я делаю сейчас, какие данные у меня есть и какой результат нужен.\n2. Предложи самый простой способ выполнить её с ИИ. Объясняй простыми словами. Если чего-то не можешь сделать сам, скажи об этом и предложи доступный вариант.\n3. Проведи меня через тест на небольшом примере. Не выдумывай факты, не проси лишних доступов и конфиденциальных данных.\n4. Вместе со мной проверь результат по исходным данным. Исправь ошибки.\n5. После удачного теста составь короткую инструкцию, которую я смогу использовать снова.\n\nНачни с первого вопроса.", unknown="Я пока не знаю, какую задачу поручить нейросети. Сначала спроси, чем я занимаюсь и что регулярно делаю вручную. На основе моих ответов предложи 2–3 конкретные задачи, которые можно попробовать выполнить с ИИ, и помоги выбрать одну.";
-function render(){const task=$('task').value.trim();$('promptText').textContent='Ты мой помощник по работе с ИИ. '+(task?'Моя задача: '+task:unknown)+'\n\n'+common;$('status').textContent='';$('copy').textContent='Скопировать готовый запрос'}
-$('task').addEventListener('input',render);
+const common="Помоги мне решить её вместе с тобой, а не просто дай общие советы.\n\n1. Выясни, как я выполняю задачу сейчас, какие данные использую и какой результат мне нужен. Задавай по одному вопросу и жди ответа. Не задавай повторно вопросы, на которые я уже ответил.\n2. Определи, какую часть задачи я могу поручить ИИ, а какую лучше оставить человеку. Если нужны дополнительные навыки, инструменты или доступы, объясни это простыми словами. Не обещай выполнить действия, к которым у тебя нет доступа.\n3. Предложи самый простой способ и проведи меня по шагам. Начнём с небольшого тестового примера. Не выдумывай недостающие данные.\n4. Помоги проверить результат по моим критериям и исходным материалам. Если есть ошибки, исправим их вместе.\n5. Когда мы получим подходящий результат, составь готовую инструкцию для повторного использования: какие данные нужно предоставить, что сделать, в каком формате вернуть результат и как его проверить.\n\nНачни с первого вопроса.", unknown="Я пока не знаю, какую задачу поручить ИИ. Сначала спроси, чем я занимаюсь и что регулярно делаю вручную. Помоги выбрать одну конкретную задачу.", prefix="Ты мой наставник по работе с ИИ. ";
+const optionalFields=[["current", "Сейчас я делаю так"], ["time", "Затрачиваю времени"], ["outcome", "Ожидаемый результат"]];
+function render(){const task=$('task').value.trim();const lines=[prefix+(task?'Я хочу делегировать следующую задачу: '+task:unknown)];for(const [id,label] of optionalFields){const value=$(id).value.trim();if(value)lines.push(label+': '+value)}$('promptText').textContent=lines.join('\n')+'\n\n'+common;$('status').textContent='';$('copy').textContent='Скопировать готовый запрос'}
+['task',...optionalFields.map(([id])=>id)].forEach(id=>$(id).addEventListener('input',render));render();
 $('copy').addEventListener('click',async()=>{const value=$('promptText').textContent;let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch(e){const el=document.createElement('textarea');el.value=value;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();el.setSelectionRange(0,el.value.length);try{ok=document.execCommand('copy')}catch{}el.remove()}if(ok){$('copy').textContent='Запрос скопирован ✓';$('status').textContent='Готово! Вставьте запрос в чат и отправьте.'}else{$('prompt').open=true;$('status').textContent='Не удалось скопировать автоматически. Выделите текст запроса ниже.';const range=document.createRange();range.selectNodeContents($('promptText'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}});
 const legacy={test:'fix',maptitle:'choose',more:'fix'};function deepLink(){const id=location.hash.slice(1);if(legacy[id])$(legacy[id]).scrollIntoView();if(id==='prompt')$('prompt').open=true}addEventListener('hashchange',deepLink);deepLink();
 </script>
