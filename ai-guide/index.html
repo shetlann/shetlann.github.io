@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Бесплатный практикум Светы Шарастепановой: выберите свою задачу, поручите её ИИ и проверьте результат.">
+<title>Первая задача для ИИ · SHETLANN AI LAB</title>
+<style>
+@font-face{font-family:Manrope;font-weight:400 800;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:400 800;font-style:normal;font-display:swap;src:url(../assets/fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+:root{--paper:#0A0A0B;--ink:#F4F4F5;--mute:#A4A4AB;--line:#29292D;--card:#131315;--acc:#E5392F;--hot:#FF7067;--gut:clamp(18px,4vw,48px);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(70% 26% at 50% 0%,rgba(229,57,47,.12),transparent 75%),var(--paper);color:var(--ink);font-family:Manrope,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,textarea{font:inherit}button{cursor:pointer}p{margin:0 0 1rem}p:last-child{margin-bottom:0}h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.045em;margin:0}h1{font-size:clamp(42px,6.7vw,86px);max-width:14ch;letter-spacing:-.065em}h2{font-size:clamp(29px,4vw,46px)}h3{font-size:21px}.container{width:min(100%,1120px);margin:auto;padding-inline:var(--gut)}.muted{color:var(--mute)}.accent{color:var(--hot)}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--mute)}.nav{padding:17px var(--gut);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1120px;margin:auto}.brand{font-weight:800;font-size:13px;letter-spacing:.045em;text-decoration:none}.brand b{color:var(--hot)}.button{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 19px;border-radius:14px;font-weight:700;font-size:14px;text-align:center}.button.primary{background:var(--acc);border-color:var(--acc);color:#fff}.button:hover{border-color:var(--hot)}:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+.hero{padding:clamp(60px,8vw,116px) 0 44px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.65fr);gap:32px;align-items:end}.hero .eyebrow{margin-bottom:20px}.hero p{font-size:clamp(17px,1.7vw,20px);max-width:52ch;margin-top:24px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.proof{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#1e1415,var(--card) 63%);padding:25px}.proof b{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.045em;display:block}.proof span{display:block;margin-top:9px;font-size:14px;color:var(--mute)}.proof hr{border:0;border-top:1px solid var(--line);margin:22px 0}.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 40px}.roadmap a{border-top:1px solid var(--line);padding:12px 0;text-decoration:none;font-size:13px;color:var(--mute);line-height:1.4}.roadmap b{display:block;color:var(--hot);margin-bottom:5px;font-size:14px}.roadmap a:hover{color:var(--ink)}.intro{border-top:1px solid var(--line);padding-top:24px;max-width:73ch;margin-bottom:36px}
+.card{position:relative;border:1px solid var(--line);border-radius:27px;background:var(--card);padding:clamp(23px,4vw,42px);margin:0 0 18px;scroll-margin-top:20px}.step{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}.step .number{font-size:18px;font-weight:700;color:var(--hot);flex:none;letter-spacing:-.02em}.card p{max-width:75ch}.fields{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px;font-weight:650}.field.wide{grid-column:1/-1}.field textarea,.field input{width:100%;border:1px solid #3C3C42;background:#0C0C0D;color:var(--ink);border-radius:13px;padding:13px;min-height:58px;resize:vertical;outline:none;font-size:16px;line-height:1.5}.field textarea:focus,.field input:focus{border-color:var(--hot)}.field textarea::placeholder,.field input::placeholder{color:#72727B}.callout{border-left:3px solid var(--acc);padding:13px 15px;background:#211819;border-radius:0 13px 13px 0;font-size:14px;color:#E9D8D8}.prompt{position:relative;background:#0B0B0C;border:1px solid #333338;border-radius:17px;margin:20px 0 0;padding:22px 22px 20px}.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;font-size:15px;margin:0;color:#E6E6E8}.prompt .button{min-height:42px;padding:9px 13px}.example{border:1px solid var(--line);border-radius:17px;padding:17px;background:#0F0F11;margin-top:18px}.example .eyebrow{color:var(--hot);margin-bottom:9px}.trouble{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.trouble article{border-top:1px solid var(--line);padding:14px 4px}.trouble article strong{display:block;margin-bottom:5px}.trouble article p{color:var(--mute);font-size:14px}.check-list{display:flex;flex-direction:column;gap:11px;margin:22px 0}.check-list label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.check-list input{accent-color:var(--acc);width:20px;height:20px;flex:none;margin:3px 0 0}.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 14px}.result{font-size:14px;color:var(--hot);font-weight:700;min-height:1.4em}.closing{margin:26px 0 38px;padding:35px;border:1px solid #63302D;border-radius:28px;background:radial-gradient(80% 100% at 100% 0%,#411d1b 0%,transparent 65%),var(--card)}.closing h2{margin-bottom:14px}.closing p{max-width:64ch}.closing .button{margin-top:12px}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:21px 0 34px;gap:18px;font-size:13px;color:var(--mute)}footer a{text-decoration:none}.print-only{display:none}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:22px;padding-top:50px;padding-bottom:25px}.hero h1{font-size:clamp(38px,10vw,62px);max-width:17ch}.proof{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:19px;border-radius:20px}.proof b{font-size:clamp(24px,6.4vw,36px)}.proof hr{display:none}.proof span{font-size:12px}.roadmap{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:22px}.roadmap a{font-size:10px;overflow-wrap:anywhere}.card{border-radius:21px}.fields,.trouble{grid-template-columns:1fr}.time-grid{gap:8px}.closing{padding:24px}.nav .button{font-size:12px;min-height:40px;padding:9px 12px}.prompt{padding:15px}.prompt-top{align-items:center}.prompt pre{font-size:14px}.step{gap:12px}}
+@media(max-width:360px){.hero-actions{flex-direction:column}.roadmap a{font-size:9px}.time-grid{grid-template-columns:1fr}.nav .brand{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A5 portrait;margin:10mm}
+@media print{
+ :root{--paper:#0A0A0B;--ink:#F4F4F5;--mute:#B3B3B8;--card:#131315}
+ html,body{width:auto;background:var(--paper)!important;color:var(--ink);font-size:10.3pt;line-height:1.48;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .container{width:auto;max-width:none;padding:0}.nav,.hero-actions,.roadmap,.web-only,.prompt .button,footer,.result{display:none!important}.print-only{display:block}
+ .hero{display:block;padding:9mm 0 5mm}.hero h1{font-size:38pt;max-width:none}.hero p{font-size:13pt;margin-top:6mm}.hero .eyebrow{font-size:9pt;margin-bottom:5mm}.proof{display:grid;grid-template-columns:1fr 1fr;gap:5mm;padding:5mm;border-radius:5mm;margin-top:7mm}.proof b{font-size:22pt}.proof span{font-size:9pt;color:#D0CBCD}.proof hr{display:none}.intro{padding-top:5mm;margin-bottom:0}.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:4mm 0 0;break-before:page;break-inside:avoid}.step{gap:4mm;margin:0 0 5mm}.step h2{font-size:25pt}.step .number{font-size:13pt}.fields{display:block;margin:5mm 0}.field{margin:0 0 5mm;font-size:10pt;gap:2mm}.field textarea,.field input{border:0;border-bottom:1px solid #59595F;min-height:9mm;width:100%;border-radius:0;background:transparent;color:transparent;font-size:10pt;padding:2mm}.field textarea::placeholder,.field input::placeholder{color:transparent}.callout{font-size:9pt;padding:3mm;border-radius:0 2mm 2mm 0}.prompt{padding:4mm;margin-top:4mm;border-radius:3mm}.prompt-top{margin-bottom:3mm}.prompt pre{font-size:9.6pt;line-height:1.4}.example{padding:4mm;border-radius:3mm}.trouble{display:block;margin:3mm 0 0}.trouble article{padding:3mm 0}.trouble article p{font-size:10pt;color:var(--mute)}.check-list{gap:1mm;margin:3mm 0 4mm}.check-list label{padding:2mm 0;font-size:10pt}.check-list input{appearance:none;border:1px solid #73737B;width:4mm;height:4mm;margin-top:1mm;border-radius:1mm}.time-grid{margin:4mm 0;gap:5mm}.time-grid .field input{min-height:7mm}.closing{border:0;border-top:1px solid var(--line);break-before:page;background:transparent;padding:5mm 0 0;border-radius:0;margin:0}.closing h2{font-size:28pt}.closing a.button{padding:3mm 5mm;font-size:10pt}.closing .button{background:var(--acc)}.print-mark{font-size:9pt;color:var(--mute);letter-spacing:.08em;margin-top:8mm}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Навигация"><a class="brand" href="../">SHETLANN <b>AI LAB</b></a><a class="button" href="shetlann-ai-guide.pdf" download>Скачать PDF ↓</a></nav>
+<main class="container">
+<section class="hero">
+<div><div class="eyebrow">Бесплатный практикум / 01</div><h1>Передайте первую рабочую задачу <span class="accent">ИИ.</span></h1><p>Выберите свою задачу, пройдите её вместе с ИИ и сохраните инструкцию для повторного использования. Не нужно начинать с десятков сервисов.</p><div class="hero-actions"><a class="button primary" href="#choose">Начать практикум ↓</a><a class="button" href="shetlann-ai-guide.pdf" download>Скачать гайд</a></div></div>
+<aside class="proof" aria-label="Об авторе"><div><b>250 000 ₽</b><span>Сэкономила компании на доработке сайта с помощью ИИ</span></div><hr><div><b>5+ лет</b><span>В маркетинге и создании контента</span></div></aside>
+</section>
+<nav class="roadmap" aria-label="Карта практикума"><a href="#choose"><b>01</b>Задача</a><a href="#prompt"><b>02</b>Промпт</a><a href="#test"><b>03</b>Тест</a><a href="#fix"><b>04</b>Проверка</a><a href="#result"><b>05</b>Результат</a></nav>
+<div class="intro"><p><strong>Меня зовут Света.</strong> Когда разработчики запросили 250 000 ₽ за доработку сайта компании, я решила задачу с помощью ИИ. Этот практикум поможет вам сделать первый шаг по тому же принципу: сначала конкретная задача, затем инструмент.</p><p class="muted print-only">01 Задача → 02 Промпт → 03 Тест → 04 Проверка → 05 Результат</p><p class="print-only print-mark">SHETLANN AI LAB · @shetlann</p></div>
+<section id="choose" class="card">
+<div class="step"><span class="number">01</span><h2>Выберите свою задачу</h2></div>
+<p>Вспомните, что вы делали вручную на этой неделе. Что повторяется? Что требует времени, постоянного внимания или перепроверки?</p>
+<p class="muted">Например, ответ на письмо, отчёт, сравнение предложений, работа с таблицей, планирование дня или черновая проверка документа.</p>
+<div class="fields">
+<label class="field wide" for="task">Моя задача<textarea id="task" rows="2" placeholder="Например, каждую пятницу готовлю отчёт..." maxlength="1000"></textarea></label>
+<label class="field" for="current">Как я выполняю её сейчас<textarea id="current" rows="2" placeholder="Опишите свои действия" maxlength="1000"></textarea></label>
+<label class="field" for="duration">Сколько времени это занимает<input id="duration" type="text" placeholder="Например, 2 часа" maxlength="150"></label>
+<label class="field wide" for="expected">Как выглядит хороший результат<textarea id="expected" rows="2" placeholder="Что должно получиться?" maxlength="1000"></textarea></label>
+</div>
+<div class="callout"><strong>Безопасность:</strong> начните с тестовых или обезличенных данных. Не вводите пароли, паспортные данные, платёжные реквизиты и конфиденциальные материалы компании.</div>
+<button class="button primary web-only" type="button" id="next" style="margin-top:18px">Перейти к промпту →</button>
+</section>
+<section id="prompt" class="card">
+<div class="step"><span class="number">02</span><h2>Передайте задачу ИИ</h2></div>
+<p>Откройте привычный ИИ-чат. Скопируйте инструкцию ниже. Если не заполнены все поля, наставник поможет выяснить детали.</p>
+<div class="prompt"><div class="prompt-top"><span class="eyebrow">Ваш ИИ-наставник</span><button id="copy" class="button primary web-only" type="button">Скопировать</button></div>
+<pre id="promptText"></pre>
+<p id="copyStatus" class="result web-only" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section id="test" class="card">
+<div class="step"><span class="number">03</span><h2>Проведите первый тест</h2></div>
+<p>Не начинайте с сотен строк таблицы, всех документов или полного рабочего процесса. Возьмите один небольшой пример. Это позволит понять, что ИИ сделал правильно, а где нужны уточнения.</p>
+<div class="example"><div class="eyebrow">Пример из работы</div><p>Я хочу каждую неделю получать краткий отчёт из таблицы. Даю ИИ десять обезличенных строк, пример прошлого отчёта и правила расчёта. Он готовит черновик, я сверяю числа с таблицей. Только после удачного теста пробую больше данных.</p></div>
+<div class="example"><div class="eyebrow">Проверьте результат</div><p>Сверьте цифры, факты, формат и полноту результата с исходными материалами. Если что-то не совпадает, укажите ИИ конкретную ошибку и повторите тест.</p></div>
+<label class="field web-only" style="margin-top:20px" for="testnote">Что получилось на первом тесте?<textarea id="testnote" rows="3" placeholder="Запишите, что работает и что нужно исправить" maxlength="2000"></textarea></label>
+</section>
+<section id="fix" class="card">
+<div class="step"><span class="number">04</span><h2>Если что-то не получается</h2></div>
+<div class="trouble">
+<article><strong>Ответ слишком общий</strong><p>Покажите пример нужного результата и укажите, для кого он предназначен.</p></article>
+<article><strong>Слишком много вопросов</strong><p>Напомните, что вам удобно отвечать на один вопрос за раз.</p></article>
+<article><strong>ИИ выдумывает или ошибается</strong><p>Сверяйте важные числа и факты с источниками. Для важных правовых, финансовых и технических решений привлеките специалиста.</p></article>
+<article><strong>Не может выполнить действие</strong><p>Уточните, что можно сделать в чате, а для чего потребуется другой инструмент. Не давайте лишних доступов.</p></article>
+<article><strong>Пока выходит дольше, чем руками</strong><p>Упростите тест, уточните критерии и сохраните рабочие правила. Не каждую задачу стоит автоматизировать.</p></article>
+</div>
+</section>
+<section id="result" class="card">
+<div class="step"><span class="number">05</span><h2>Зафиксируйте результат</h2></div>
+<div class="check-list">
+<label><input type="checkbox"> <span>Я выбрал(а) конкретную задачу.</span></label>
+<label><input type="checkbox"> <span>ИИ понял, какой результат мне нужен.</span></label>
+<label><input type="checkbox"> <span>Я выполнил(а) тест на небольшом примере.</span></label>
+<label><input type="checkbox"> <span>Я проверил(а) результат и исправил(а) ошибки.</span></label>
+<label><input type="checkbox"> <span>У меня есть инструкция для повторного использования.</span></label>
+</div>
+<div class="time-grid">
+<label class="field" for="manual">Вручную, мин<input id="manual" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="0"></label>
+<label class="field" for="withai">С ИИ, включая проверку, мин<input id="withai" type="number" inputmode="decimal" min="0" max="1000000" step="any" placeholder="0"></label>
+</div>
+<p id="saving" class="result" role="status" aria-live="polite"></p>
+<p class="muted">Сравнивайте одинаковый объём работы. Первый тест может занять больше времени: важен результат при повторном применении.</p>
+<label class="field" style="margin-top:18px" for="improve">Что улучшить в следующий раз?<textarea id="improve" rows="2" maxlength="2000"></textarea></label>
+</section>
+<section class="closing"><p class="eyebrow">Следующий шаг</p><h2>Пусть ИИ работает<br> <span class="accent">под вашу задачу.</span></h2><p>Это основа обучения, которое я создаю в SHETLANN AI LAB. Если хотите научиться самостоятельно подбирать и настраивать ИИ под свою профессию, напишите мне «КЛУБ».</p><a class="button primary" href="https://www.instagram.com/shetlann/">Написать @shetlann ↗</a><p class="print-only print-mark">SHETLANN AI LAB · shetlann.github.io/ai-guide/</p></section>
+<footer><a href="../">Света Шарастепанова · SHETLANN</a><a href="shetlann-ai-guide.pdf" download>PDF ↓</a></footer>
+</main>
+<script>
+const ids=['task','current','duration','expected'];const $=id=>document.getElementById(id);const base='Ты мой наставник по работе с ИИ. Я хочу делегировать следующую задачу: ';
+const steps='\n\nПомоги мне решить её вместе с тобой, а не просто дай общие советы.\n\n1. Выясни, как я выполняю задачу сейчас, какие данные использую и какой результат мне нужен. Задавай по одному вопросу и жди ответа.\n2. Определи, какую часть задачи я могу поручить ИИ, а какую лучше оставить человеку. Если нужны дополнительные навыки, инструменты или доступы, объясни это простыми словами. Не обещай выполнить действия, к которым у тебя нет доступа.\n3. Предложи самый простой способ и проведи меня по шагам. Начнём с небольшого тестового примера. Не выдумывай недостающие данные.\n4. Помоги проверить результат по моим критериям и исходным материалам. Если есть ошибки, исправим их вместе.\n5. Когда мы получим подходящий результат, составь готовую инструкцию для повторного использования: какие данные нужно предоставить, что сделать, в каком формате вернуть результат и как его проверить.\n\nНачни с первого вопроса.';
+function generate(){const task=$('task').value.trim()||'[опишите свою задачу]';const fields=[['Сейчас я делаю так',$('current').value],['Затрачиваю времени',$('duration').value],['Ожидаемый результат',$('expected').value]].filter(x=>x[1].trim()).map(x=>x[0]+': '+x[1].trim());$('promptText').textContent=base+task+(fields.length?'\n'+fields.join('\n'):'')+steps}
+ids.forEach(id=>$(id).addEventListener('input',generate));generate();
+$('next').addEventListener('click',()=>{generate();$('prompt').scrollIntoView({behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{generate();const content=$('promptText').textContent;try{await navigator.clipboard.writeText(content);$('copyStatus').textContent='Промпт скопирован. Откройте ИИ-чат и вставьте его.'}catch(e){const t=document.createElement('textarea');t.value=content;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('copyStatus').textContent=ok?'Промпт скопирован.':'Не получилось скопировать автоматически. Выделите текст промпта вручную.'}});
+function calc(){const a=$('manual').value,b=$('withai').value;if(!a||!b||Number(a)<0||Number(b)<0){$('saving').textContent='';return}const diff=Math.round((Number(a)-Number(b))*10)/10;const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n);$('saving').textContent=diff>0?'Экономия на тесте: '+fmt(diff)+' мин.':diff<0?'Первый тест занял на '+fmt(-diff)+' мин. больше.':'Время одинаковое.'}
+$('manual').addEventListener('input',calc);$('withai').addEventListener('input',calc);
+</script>
+</body></html>
